@@ -8,13 +8,12 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='14' fill='%23006c35'/%3E%3Ccircle cx='15' cy='15' r='10' fill='none' stroke='%2317150d' stroke-width='2'/%3E%3Cellipse cx='15' cy='15' rx='4.5' ry='10' fill='none' stroke='%2317150d' stroke-width='2'/%3E%3Cpath d='M5 15h20' stroke='%2317150d' stroke-width='2'/%3E%3C/svg%3E">
 <style>img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Destination</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Destination: your guide to moving to and living in Saudi Arabia. دليلك للانتقال والعيش في السعودية.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=Readex+Pro:wght@300;400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-/* Layout: green header; vertical section sidebar (drawer on phones) beside one page at a time: a home page with the green hero and boarding pass, or a single guide section. --sun is the brand green, --on-sun the white on it. */
+/* Layout: Saudi-flag green header and hero with a moving-day boarding pass, a sticky section strip under the header, then full-width guide sections. --sun is the brand green, --on-sun the white on it. */
 :root{
   --bg:#ffffff; --surface:#f2f7f3; --ink:#0f1d15; --muted:#56685d; --line:#dce8e0;
   --sun:#006c35; --sun-soft:#e1f0e6; --sun-deep:#0a8a47; --on-sun:#ffffff; --card:#ffffff; --deep:#00401f;
@@ -32,7 +31,7 @@
   --sun:#0b7a3e;--sun-soft:#173b27;--sun-deep:#42c27f;--on-sun:#ffffff;--card:#122019;--deep:#06291a;--hot:#ff8a4c;--cold:#5aa9f0;color-scheme:dark}
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+html{scroll-behavior:smooth;scroll-padding-top:136px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;margin:0}
 html[lang="ar"] body{font-size:17px}
@@ -64,61 +63,37 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 .theme-btn .sunic{display:none}
 .theme-btn[aria-pressed="true"] .moon{display:none}
 .theme-btn[aria-pressed="true"] .sunic{display:block}
-.theme-btn{margin-inline-start:auto}
+@media (max-width:980px){.nav .grp{display:none}.theme-btn{margin-inline-start:auto}}
 @media (max-width:420px){.logo small{display:none}}
 
-/* Sidebar shell */
-.shell{display:grid;grid-template-columns:280px minmax(0,1fr);align-items:start}
-.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 66px);height:calc(100vh - 66px);overflow-y:auto;background:var(--surface);border-inline-end:1px solid var(--line);padding:18px 14px 28px;display:flex;flex-direction:column;gap:16px;scrollbar-width:thin}
-.side .search input{width:100%;font:inherit;font-size:.92rem;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px}
-.side .search input:focus{outline:none;border-color:var(--sun-deep)}
-.side-group h4{font-family:var(--body);font-size:.74rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin:0 10px 6px}
-html[lang="ar"] .side-group h4{text-transform:none;letter-spacing:0;font-size:.82rem}
-.side a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);padding:8px 10px;border-radius:12px;font-size:.93rem;font-weight:500;line-height:1.3}
-.side a .si{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--bg);color:var(--sun-deep);border:1px solid var(--line)}
-.side a .si svg{width:16px;height:16px}
-.side a:hover{background:var(--bg)}
-.side a.on{background:var(--sun);color:var(--on-sun)}
-.side a.on .si{background:rgba(255,255,255,.16);color:var(--on-sun);border-color:transparent}
-.side a[hidden],.side-group[hidden]{display:none}
-.side .home-link{font-weight:600}
-.menu-btn{all:unset;cursor:pointer;display:none;flex:none;width:38px;height:38px;border-radius:10px;place-items:center;color:var(--on-sun);box-shadow:inset 0 0 0 1.5px var(--on-sun)}
-.menu-btn{display:grid}
-@media (min-width:1001px){
-  html.side-mini .shell{grid-template-columns:76px minmax(0,1fr)}
-  html.side-mini .side{padding:18px 10px 28px;scrollbar-width:none}
-  html.side-mini .side .search,html.side-mini .side-group h4,html.side-mini .side a>:not(.si),html.side-mini #side-empty{display:none}
-  html.side-mini .side a{justify-content:center;padding:7px}
-  html.side-mini .side a .si{width:34px;height:34px;border-radius:10px}
-  html.side-mini .side-group+.side-group{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
-}
-.menu-btn:focus-visible{outline:3px solid var(--on-sun);outline-offset:2px}
-.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:24}
-@media (max-width:1000px){
-  .shell{grid-template-columns:minmax(0,1fr)}
-  .menu-btn{display:grid}
-  .side{position:fixed;top:0;bottom:0;inset-inline-start:0;height:auto;width:min(86vw,320px);z-index:25;transform:translateX(-105%);transition:transform .25s;padding-top:calc(18px + env(safe-area-inset-top,0px));box-shadow:0 0 40px rgba(0,0,0,.25)}
-  html[dir="rtl"] .side{transform:translateX(105%)}
-  .side.open,html[dir="rtl"] .side.open{transform:none}
-}
-@media (prefers-reduced-motion:reduce){.side{transition:none}}
-.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
-.pager a{display:flex;flex-direction:column;gap:4px;text-decoration:none;border:1.5px solid var(--line);border-radius:16px;padding:14px 18px;background:var(--card)}
-.pager a:hover{border-color:var(--sun-deep)}
-.pager a span{font-size:.8rem;color:var(--muted)}
-.pager a b{font-family:var(--display);font-size:1.05rem}
-.pager a.next{text-align:end;grid-column:2}
-@media (max-width:520px){.pager{grid-template-columns:1fr}.pager a.next{grid-column:1}}
+/* Section strip */
+.strip{background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 6px 16px -14px rgba(0,0,0,.35)}
+.strip .wrap{display:flex;align-items:center;gap:12px}
+.strip-scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:9px;flex:1;min-width:0;scroll-behavior:smooth}
+.strip-scroll::-webkit-scrollbar{display:none}
+.strip-scroll .g{flex:none;align-self:center;font-size:.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;padding-inline:10px 2px;border-inline-start:1px solid var(--line)}
+.strip-scroll .g:first-child{border-inline-start:0;padding-inline-start:0}
+html[lang="ar"] .strip-scroll .g{text-transform:none;letter-spacing:0;font-size:.8rem}
+.strip-scroll a{flex:none;text-decoration:none;color:var(--ink);font-size:.9rem;font-weight:500;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.strip-scroll a:hover{background:var(--surface)}
+.strip-scroll a.on{background:var(--sun);color:var(--on-sun)}
+.strip-btn{all:unset;cursor:pointer;flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--ink)}
+.strip-btn:hover{background:var(--surface)}
+.strip-btn:focus-visible{outline:2px solid var(--sun-deep);outline-offset:2px}
+html[dir="rtl"] .strip-btn svg{transform:scaleX(-1)}
+@media (max-width:700px){.strip-btn{display:none}}
+.index .search{max-width:460px;margin-top:14px}
+.index .search input{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.index .search input:focus{outline:none;border-color:var(--sun-deep)}
+.index .search label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:6px;font-weight:500}
 .index-empty{color:var(--muted);margin-top:14px}
 .igroup a[hidden]{display:none}
 
 /* Hero */
-.hero{background:var(--sun);color:var(--on-sun);position:relative;overflow:hidden;border-radius:26px;margin:20px}
-.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding-block:52px 36px;position:relative;z-index:1}
-.hero h1{font-size:clamp(2.2rem,4.6vw,4.2rem);font-weight:800;letter-spacing:-.035em}
-html[lang="ar"] .hero h1{letter-spacing:0;line-height:1.45}
-html[lang="ar"] .hero h1 em{display:inline-block;line-height:1.25;padding:.04em .2em .1em}
-.side-group+.side-group{margin-top:14px}
+.hero{background:var(--sun);color:var(--on-sun);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;padding-block:52px 40px;position:relative;z-index:1}
+.hero h1{font-size:clamp(2.3rem,5.4vw,4.6rem);font-weight:800;letter-spacing:-.035em}
+html[lang="ar"] .hero h1{letter-spacing:0;line-height:1.3}
 .hero h1 em{font-style:normal;background:var(--on-sun);color:var(--sun);padding:0 .16em;border-radius:.16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .hero .lead{font-size:1.12rem;max-width:40ch;margin-top:18px;opacity:.85}
 .hero .eyebrow{color:var(--on-sun);opacity:.7;margin-bottom:16px;display:block}
@@ -134,29 +109,28 @@ html[lang="ar"] .hero h1 em{display:inline-block;line-height:1.25;padding:.04em 
 .facts div{padding:16px 4px;display:flex;flex-direction:column}
 .facts b{font-family:var(--display);font-size:1.7rem;font-weight:800;line-height:1.1}
 .facts span{font-size:.85rem;opacity:.75}
-.pass{background:#fff;color:#17150d;border-radius:22px;box-shadow:0 30px 60px -30px rgba(0,30,15,.6);transform:rotate(-3deg);max-width:400px;justify-self:center;width:100%}
+@media (max-width:640px){.facts{grid-template-columns:repeat(2,1fr)}}
+
+.pass{background:#fff;color:#17150d;border-radius:22px;box-shadow:0 30px 60px -30px rgba(23,21,13,.55);transform:rotate(-3deg);max-width:400px;justify-self:center;width:100%}
 html[dir="rtl"] .pass{transform:rotate(3deg)}
 .pass-top{padding:20px 22px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--display);font-weight:800}
-.pass-top span:last-child{font-family:var(--body);font-weight:500;font-size:.8rem;color:#56685d}
+.pass-top span:last-child{font-family:var(--body);font-weight:500;font-size:.8rem;color:#6b6650}
 .pass-route{display:flex;align-items:center;justify-content:space-between;padding:0 22px 16px;gap:10px;direction:ltr}
 html[dir="rtl"] .pass-route{direction:rtl}
 .code{font-family:var(--display);font-weight:800;font-size:2.5rem;letter-spacing:-.02em;line-height:1}
-.city{font-size:.82rem;color:#56685d}
-.plane{flex:1;display:flex;align-items:center;gap:6px;color:#0a8a47;min-width:0}
-.plane::before,.plane::after{content:"";flex:1;border-top:2px dashed #dce8e0}
+.city{font-size:.82rem;color:#6b6650}
+.plane{flex:1;display:flex;align-items:center;gap:6px;color:#f2a900;min-width:0}
+.plane::before,.plane::after{content:"";flex:1;border-top:2px dashed #ece6cc}
 html[dir="rtl"] .plane svg{transform:scaleX(-1)}
-.tear{position:relative;border-top:2px dashed #dce8e0;margin:0 18px}
+.tear{position:relative;border-top:2px dashed #ece6cc;margin:0 18px}
 .tear::before,.tear::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--sun)}
 .tear::before{inset-inline-start:-31px}.tear::after{inset-inline-end:-31px}
 .pass-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:16px 22px 18px}
-.pass-meta span{display:block;font-size:.7rem;color:#56685d}
+.pass-meta span{display:block;font-size:.7rem;color:#6b6650}
 .pass-meta b{font-family:var(--mono);font-size:.88rem}
-.barcode{height:30px;margin:0 22px 20px;background:repeating-linear-gradient(90deg,#0f1d15 0 2px,transparent 2px 4px,#0f1d15 4px 7px,transparent 7px 9px,#0f1d15 9px 10px,transparent 10px 13px);border-radius:3px;opacity:.85}
-@media (max-width:1180px){.hero .wrap{grid-template-columns:1fr;padding-block:36px 28px}.pass{transform:none!important;justify-self:start}}
-@media (max-width:600px){.hero{margin:12px;border-radius:20px}}
+.barcode{height:30px;margin:0 22px 20px;background:repeating-linear-gradient(90deg,#17150d 0 2px,transparent 2px 4px,#17150d 4px 7px,transparent 7px 9px,#17150d 9px 10px,transparent 10px 13px);border-radius:3px;opacity:.85}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-block:36px 28px}.pass{transform:none!important;justify-self:start}}
 @media (max-width:420px){.code{font-size:2rem}.pass-meta{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:640px){.facts{grid-template-columns:repeat(2,1fr)}}
-
 
 /* Topic index */
 .index{padding-block:56px 24px}
@@ -172,9 +146,7 @@ html[dir="rtl"] .plane svg{transform:scaleX(-1)}
 .ic svg{width:17px;height:17px}
 
 /* Guide layout */
-.guide{padding-block:28px 80px}
-.index{padding-block:24px 40px}
-.sec{border-top:0!important;padding-top:8px!important}
+.guide{padding-block:24px 80px}
 
 /* Sections */
 .sec{padding-block:40px;border-top:1px solid var(--line)}
@@ -259,8 +231,7 @@ html[lang="ar"] .sec-head h2{letter-spacing:0;line-height:1.35}
 .check-col input:checked+span{color:var(--muted);text-decoration:line-through}
 
 .phones{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.phone{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;background:var(--card)}
-.phone b.long{font-size:1.45rem;overflow-wrap:anywhere}
+.phone{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;background:var(--card)}
 .phone.big{background:var(--sun);border-color:var(--sun);color:var(--on-sun)}
 .phone b{font-family:var(--display);font-size:1.9rem;font-weight:800;line-height:1.1;direction:ltr;unicode-bidi:isolate;grid-column:1}
 .phone .nm{font-weight:600;font-size:.95rem;grid-column:1}
@@ -317,17 +288,19 @@ footer{background:var(--deep);color:#fff}
 footer .wrap{padding-block:40px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
 footer p{max-width:60ch;opacity:.75;font-size:.92rem}
 footer .logo{color:#fff}
-footer .top-link{all:unset;cursor:pointer;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+footer a.top-link{color:#fff;font-weight:600}
 .toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:500;z-index:40}
 </style>
+</head>
+<body>
 
 <header class="top">
   <div class="wrap nav">
-    <button type="button" class="menu-btn" id="menu-btn" aria-label="Sections" aria-expanded="false" aria-controls="side"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <a class="logo" href="#home">
+    <a class="logo" href="#top">
       <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="15" cy="15" rx="6" ry="13" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 15h26" stroke="currentColor" stroke-width="2"/></svg>
       <span>Destination<small id="brand-tag"></small></span>
     </a>
+    <nav class="grp" id="group-nav" aria-label="Main"></nav>
     <button type="button" class="theme-btn" id="theme-btn" aria-label="Dark mode" aria-pressed="false">
       <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       <svg class="sunic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>
@@ -337,18 +310,16 @@ footer .top-link{all:unset;cursor:pointer;color:#fff;font-weight:600;text-decora
       <button type="button" id="lang-ar" data-lang="ar" aria-pressed="false">عربي</button>
     </div>
   </div>
+  <nav class="strip" aria-label="Sections">
+    <div class="wrap">
+      <button type="button" class="strip-btn" id="strip-prev" aria-label="Previous"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 6-6 6 6 6"/></svg></button>
+      <div class="strip-scroll" id="strip"></div>
+      <button type="button" class="strip-btn" id="strip-next" aria-label="Next"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+  </nav>
 </header>
 
-<div class="shell">
-<aside class="side" id="side" aria-label="Sections">
-  <div class="search"><label for="q" id="q-label" class="eyebrow"></label><input id="q" type="search" autocomplete="off"></div>
-  <a href="#home" class="home-link" data-id="home"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg></span><span id="home-label"></span></a>
-  <nav id="side-nav"></nav>
-  <p class="index-empty" id="side-empty" hidden></p>
-</aside>
-<div class="scrim" id="scrim" hidden></div>
 <main id="top">
- <div id="view-home">
   <section class="hero">
     <div class="orbit" aria-hidden="true"></div>
     <div class="wrap">
@@ -378,15 +349,18 @@ footer .top-link{all:unset;cursor:pointer;color:#fff;font-weight:600;text-decora
 
   <section class="index wrap" id="contents">
     <span class="eyebrow" id="contents-label"></span>
+    <div class="search">
+      <label for="q" id="q-label"></label>
+      <input id="q" type="search" autocomplete="off">
+    </div>
     <div class="index-grid" id="index-grid"></div>
+    <p class="index-empty" id="toc-empty" hidden></p>
   </section>
- </div>
 
   <div class="wrap guide">
     <div id="sections"></div>
   </div>
 </main>
-</div>
 
 <footer>
   <div class="wrap">
@@ -394,1203 +368,13 @@ footer .top-link{all:unset;cursor:pointer;color:#fff;font-weight:600;text-decora
       <span class="logo">Destination</span>
       <p id="foot-text"></p>
     </div>
-    <button type="button" class="top-link" id="back-top"></button>
+    <a class="top-link" href="#top" id="back-top"></a>
   </div>
 </footer>
 <div class="toast" id="toast" hidden role="status"></div>
 
-<script>
-window.CONTENT = window.CONTENT || {};
-window.CONTENT.en = {
-ui: {
-  dir: "ltr",
-  brandTag: "Your guide to living in Saudi Arabia",
-  heroEyebrow: "Expat guide · 2026 edition",
-  heroTitle: "Moving to Saudi Arabia? Start your <em>destination</em> here.",
-  heroLead: "Visas, salaries, housing, health, apps and everyday life. Everything you need for your first year in the Kingdom, in one place.",
-  heroCta: "Explore the guide",
-  heroCta2: "Open moving checklist",
-  contents: "Contents",
-  onThisPage: "Sections",
-  search: "Search the guide",
-  searchPh: "Try: Iqama, rent, 997…",
-  noResults: "No section matches that word.",
-  home: "Home", prev: "Previous", next: "Next", menu: "Show or hide the menu",
-  source: "Source",
-  sources: "Sources",
-  copy: "Copy",
-  copied: "Copied",
-  done: "done",
-  reset: "Reset checklist",
-  perMonth: "SAR / month",
-  filter: "Filter positions",
-  filterPh: "Type a job title…",
-  backTop: "Back to top",
-  foot: "Information changes often. Always confirm official rules on the relevant government portal before you act.",
-  facts: [["24", "topics"], ["40%", "of residents are expats"], ["0%", "income tax on salaries"], ["15%", "VAT"]],
-  passFrom: "CAI", passFromCity: "Cairo", passTo: "RUH", passToCity: "Riyadh",
-  passLabel: "One-way move", passRows: [["Visa","Work"],["Iqama","90 days"],["Medical","14 days"],["Bank","Week 3"]]
-},
-groups: [
-  ["before", "Before you move"],
-  ["money", "Work & money"],
-  ["settle", "Settling in"],
-  ["life", "Daily life"],
-  ["culture", "Culture & community"]
-],
-sections: [
-
-{ id:"visa", group:"before", title:"Visa information", icon:"passport",
-  intro:"Saudi Arabia has short-term visas for visits, business and religion, and long-term routes that lead to residency (Iqama).",
-  blocks:[
-  ["h","Short-term visas"],
-  ["h3","1. Tourism & general visit visas"],
-  ["cards",[
-    ["Tourist visa","eVisa, visa on arrival, or through an embassy/Tasheer. For leisure, events, tourism and Umrah (outside Hajj season). Usually a 1-year multiple-entry visa with up to 90 days per stay, or a 90-day single-entry visa with a 30-day stay. Eligible nationalities, and holders of valid US/UK/Schengen visas or GCC residency, apply online via Visit Saudi. Others apply through Tasheer or a consulate."],
-    ["Package tourism visa","An instant single-entry eVisa, valid for 3 months, for eligible nationalities who book a flight and hotel package through a travel agent approved by the Ministry of Tourism."],
-    ["Personal visit visa","Sponsored by a Saudi citizen for a friend or acquaintance with no commercial or family ties. Single-entry (90 days) or multiple-entry (1 year, up to 90 days per stay)."],
-    ["Family visit visa","Sponsored by a Saudi citizen or a legal resident (Iqama holder) for first-degree or qualifying relatives. Single-entry (90 days) or multiple-entry (1 year, max 90 days per stay)."]
-  ]],
-  ["h3","2. Business & short-term work visas"],
-  ["cards",[
-    ["Business visit visa","For meetings, conferences, negotiations or exploring partnerships. Needs an invitation from a Saudi company or chamber of commerce. Paid hands-on work is not allowed."],
-    ["Visiting investor visa","Lets foreign investors visit to explore investment opportunities without a local paper invitation."],
-    ["Temporary work visa","For short, project-based jobs, typically valid for 3 months and extendable. A Saudi employer sponsors a specialist for a fixed task without issuing a full Iqama."],
-    ["Seasonal work visa","Temporary labour in peak seasons such as Hajj logistics, agriculture or major tourism festivals."]
-  ]],
-  ["h3","3. Transit & stopover visas"],
-  ["cards",[
-    ["Air transit (stopover) visa","Passengers flying through Saudi airports (for example with Saudia or flynas) can enter for up to 96 hours (4 days) for tourism or Umrah."],
-    ["Land & sea transit visas","For travellers crossing Saudi Arabia by road to a neighbouring country, or leaving a cruise ship briefly at a Saudi port."]
-  ]],
-  ["h3","4. Religious & special-purpose visas"],
-  ["cards",[
-    ["Umrah visa","For performing Umrah outside the Hajj season, usually arranged through the Nusuk platform or approved operators."],
-    ["Hajj visa","Only for the annual Hajj pilgrimage in the Islamic month of Dhul Hijjah."],
-    ["Medical treatment visa","For patients travelling to Saudi hospitals or specialist centres for planned treatment, often with a Companion Visit Visa."],
-    ["Government, diplomatic & mission visas","For official delegations, diplomats, journalists, or cultural and sports participants invited by Saudi authorities."]
-  ]],
-  ["h","Long-term visas & residency"],
-  ["h3","1. Employment-based visas (become a work Iqama)"],
-  ["p","These need a job offer and a Saudi sponsor (an employer or a household) and are issued through the KSA Visa Platform."],
-  ["ul",[
-    "**Private sector work visa:** for employees of a Saudi company, from white-collar professionals to technicians and service workers.",
-    "**Government / public sector work visa:** for specialists, academics, doctors or advisors hired by a Saudi ministry or government body.",
-    "**Domestic worker visa:** for people working in a private household, such as housekeepers, drivers, nannies, cooks or nurses.",
-    "**Seasonal / temporary work visa:** short to medium-term work such as Hajj operations. It generally does not give long-term residency."
-  ]],
-  ["h3","2. Dependent Iqama (إقامة تابع)"],
-  ["p","When a parent or spouse works in Saudi Arabia on a valid work residency, their direct family can get a Dependent Iqama (family residence permit) under their name."],
-  ["ul",[
-    "**How it works:** the family member enters on a Family Residence Visa, or is registered in Absher if born in Saudi Arabia, and gets their own resident ID card linked to the sponsor's Iqama.",
-    "**Work:** a Dependent Iqama gives legal residency, healthcare and access to school and university. It does not allow work. To work later, a dependent needs a separate work permit through an employer.",
-    "**Monthly dependent fee:** private-sector workers pay a government levy of SAR 400 per month (SAR 4,800 a year) for each dependent, plus valid medical insurance. Premium Residency holders are exempt."
-  ]],
-  ["table",["Who","Rule"],[
-    ["Under 18","Sons and daughters stay on the father's family file. At 18 (Gregorian), Jawazat moves the child to their own Iqama record, still under the father's sponsorship."],
-    ["Sons 18 to 25","Can usually stay under the father's sponsorship up to 25, especially while studying. At 25, sponsorship must move (Naql Khidmat) to an employer or independent residency."],
-    ["Daughters 18+","Unmarried daughters can stay under the father's sponsorship with no age limit while the father's Iqama is valid. After marriage, sponsorship usually moves to the husband."]
-  ]],
-  ["h3","3. Premium Residency (self-sponsored, no employer needed)"],
-  ["p","Managed by the Premium Residency Center. Seven routes give long-term or permanent residency without a local sponsor."],
-  ["table",["Track","Main condition"],[
-    ["Unlimited duration","Permanent residency based on financial solvency and a one-time SAR 800,000 fee."],
-    ["Limited duration","1 to 5 years, renewable, based on financial solvency and SAR 100,000 a year."],
-    ["Real estate owner","Owning unmortgaged residential property in Saudi Arabia worth at least SAR 4 million."],
-    ["Investor","Investing at least SAR 7 million and creating 10+ jobs."],
-    ["Entrepreneur","5-year or conditional permanent residency for founders with a MISA licence and accredited funding (SAR 400,000+ or SAR 15M+ by tier)."],
-    ["Special talent","Up to 5 years, renewable, for high-earning executives, researchers and health or science specialists with a qualifying Saudi contract."],
-    ["Gifted","Up to 5 years, renewable, for recognised achievements in culture or sport, endorsed by the relevant ministry."]
-  ]],
-  ["note","Premium Residency holders can sponsor more family than a standard work Iqama: spouse(s), sons and daughters under 25, and both parents."],
-  ["h3","4. Business & investor visa (becomes an Investor Iqama)"],
-  ["p","A renewable, company-sponsored Iqama for foreign owners, shareholders or General Managers of a licensed Saudi company. 100% foreign ownership is allowed in most sectors. Unlike the SAR 7 million Investor Premium Residency, it needs no large capital lockup, though MISA licensing usually requires an existing foreign company unless you qualify for a start-up exception."],
-  ["steps",[
-    ["Licence","Get a MISA investment licence and Commercial Registration (CR) naming you as owner or General Manager."],
-    ["Portals","Activate ZATCA, GOSI and Qiwa, and apply for an executive or investor visa block."],
-    ["Arrive","Complete embassy/Tasheer checks abroad, fly in, pass the local medical exam and receive your Investor Iqama."]
-  ]],
-  ["ul",[
-    "**Ongoing tie:** your residency is valid only while your company stays active and compliant (tax, renewals, Saudization).",
-    "**Family:** you can sponsor your spouse and children (unmarried daughters, sons under 25), with the SAR 400/month dependent levy.",
-    "**Typical setup cost:** about SAR 5,000 to 20,000+ across licensing, CR, portals, Iqama and health insurance."
-  ]]
-]},
-
-{ id:"taxes", group:"money", title:"Taxes", icon:"percent",
-  intro:"Saudi Arabia does not tax salaries. Most of what you pay comes through VAT and, for business owners, corporate tax.",
-  blocks:[
-  ["stats",[["0%","Personal income tax on salaries"],["15%","VAT on most goods and services"],["20%","Corporate tax on foreign-owned profit"],["5%","Real estate transaction tax"]]],
-  ["ul",[
-    "**Employment income:** 0% personal income tax. People who earn only a salary usually do not file a Saudi tax return.",
-    "**VAT:** a standard 15% applies to most goods and services.",
-    "**Business & self-employment:** non-Saudis generally pay 20% corporate income tax on net adjusted profit (or on the foreign-owned share). Saudi and GCC-owned shares pay 2.5% Zakat instead.",
-    "**Wealth, capital gains & inheritance:** no personal wealth, gift or inheritance tax, and no general individual capital gains tax.",
-    "**Real estate:** 5% Real Estate Transaction Tax (RETT) on property sales, with some exemptions such as certain gifts between close relatives. Rules for non-Saudi property ownership expanded in January 2026, with specific zones, fees and restrictions.",
-    "**Withholding tax:** payments from Saudi entities to non-residents (services, royalties, dividends) can carry 5% to 20% withholding, depending on the type and any tax treaty.",
-    "**Authority & residency:** taxes are run by the Zakat, Tax and Customs Authority (ZATCA). You are usually tax resident if you have a permanent home in Saudi Arabia and stay at least 30 days in a fiscal year, or if you stay at least 183 days."
-  ]]
-]},
-
-{ id:"salaries", group:"money", title:"Salaries", icon:"wallet",
-  intro:"Average monthly salaries in Saudi riyals. Use them as a guide when you compare a job offer.",
-  blocks:[
-  ["filter","sal"],
-  ["table2",["Highest-paying positions","Monthly (SAR)"],[
-    ["Chief Executive Officer (CEO)","56,324"],["Country Manager / Director","45,256"],["Managing Director","44,749"],["IT Director","43,043"],["Technical Director","37,048"],["Marketing Director","36,807"],["Economic / Financial Manager","34,319"],["Production Director","32,797"],["Senior Project Manager","31,267"],["Call Centre Director","30,575"],["Operations Manager","30,541"],["Pilot","28,770"],["Publishing House Director","28,653"],["Legal Advisor","28,440"],["Development Director","28,135"],["Lead Developer","27,665"],["Logistics Director","27,379"],["Sales Director","26,896"],["Leasing Director","25,730"],["Head of Legal Department","25,577"]
-  ],"sal"],
-  ["table2",["Lowest-paying positions","Monthly (SAR)"],[
-    ["Cleaner","2,293"],["Porter","2,344"],["Au-pair","2,689"],["Survey Interviewer","2,770"],["Postal Delivery Worker","2,798"],["General Labourer","2,811"],["Counter Clerk","2,994"],["Seamstress","3,045"],["Hostess","3,105"],["Petrol Station Attendant","3,359"],["Fabric Cutter","3,400"],["Lifeguard / Swimming Instructor","3,440"],["Tailor","3,471"],["Cobbler","3,481"],["Security Guard","3,501"],["Forklift Truck Operator","3,502"],["Receptionist","3,532"],["Animal Care Worker","3,552"],["Waiter – Room Service","3,562"],["Courier","3,582"]
-  ],"sal"],
-  ["bars","Average monthly salary by sector (SAR)",[
-    ["Top Management",35420],["Management",14239],["Banking",13378],["Information Technology",12723],["Leasing",12519],["Technology & Development",12239],["Telecommunications",10980],["Insurance",9678],["Mining & Metallurgy",9601],["Construction & Real Estate",9514],["Finance & Accounting",9284],["Education & Research",9137],["Medicine & Social Care",8954],["Mechanical Engineering",8877],["Commerce",8558],["Human Resources",8009],["Marketing & Advertising",7671],["Administration",7338],["Production",6686],["General Labour",5532]
-  ]],
-  ["table",["Experience","Monthly (SAR)"],[
-    ["Fresh graduate (0–2 years)","3,000–6,000"],["Junior (1–3 years)","4,000–8,000"],["Mid-level (3–5 years)","6,000–12,000"],["Experienced (5–10 years)","8,000–18,000"],["Senior (10+ years)","12,000–25,000+"],["Executive management","25,000–55,000+"]
-  ]],
-  ["src",[["Paylab Saudi Arabia","https://saudiarabia.paylab.com/en/salaryinfo"]]]
-]},
-
-{ id:"cost", group:"money", title:"Cost of living", icon:"cart",
-  intro:"Costs depend on the city, your home and your lifestyle. These are average 2026 prices.",
-  blocks:[
-  ["bars","Estimated monthly cost by city (SAR)",[["Riyadh",7308],["Buraydah",5629],["Al Khobar",5525],["Jeddah",5486],["Dammam",4936],["Madinah",4801],["Jubail",4395]]],
-  ["h3","Accommodation"],
-  ["table",["Home","Average monthly rent"],[["1-bedroom, city centre","SAR 2,207"],["1-bedroom, outside centre","SAR 1,579"],["3-bedroom, city centre","SAR 3,502"],["3-bedroom, outside centre","SAR 2,399"]]],
-  ["h3","Food & groceries"],
-  ["table",["Item","Average price"],[["Milk (1 litre)","SAR 6"],["Bread (500 g)","SAR 4"],["Eggs (12)","SAR 9"],["Cheese (1 kg)","SAR 29"],["Chicken fillets (1 kg)","SAR 29"],["Beef (1 kg)","SAR 48"],["Apples (1 kg)","SAR 8"],["Oranges (1 kg)","SAR 8"],["Potatoes (1 kg)","SAR 5"],["Rice (1 kg)","SAR 8"],["Tomatoes (1 kg)","SAR 8"],["Bananas (1 kg)","SAR 9"],["Bottled water (1.5 litres)","SAR 2"],["**Monthly groceries per person**","**SAR 814**"]]],
-  ["h3","Eating out"],
-  ["table",["Item","Average price"],[["Inexpensive restaurant meal","SAR 24"],["Mid-range meal for two","SAR 144"],["Fast-food meal","SAR 29"],["Cappuccino","SAR 13"],["**Monthly dining out per person**","**SAR 407**"]]],
-  ["h3","Utilities & communication"],
-  ["table",["Item","Average monthly price"],[["Electricity, water, basic utilities (85 m²)","SAR 354"],["Internet (unlimited)","SAR 246"],["Mobile plan (10 GB+)","SAR 115"],["**Total**","**SAR 715**"]]],
-  ["h3","Clothing"],
-  ["table",["Item","Estimated price (SAR)"],[["Basic T-shirt","30–100"],["Formal shirt","60–180"],["Casual trousers","70–200"],["Jacket","120–350"],["Winter coat","180–500"],["Sportswear","80–250"],["Women's blouse","70–160"],["Handbag","100–300"],["Sandals","40–150"],["Casual shoes","100–300"],["Socks (pack)","15–50"]]],
-  ["table",["Traditional clothing","Average price (SAR)"],[["Men's summer thobe","95–100"],["Shemagh","150–200"],["Agal","28–35"],["Men's undershirt","14"],["Men's trousers","18"],["Abaya","100–400"],["Traditional women's dress","150–400"]]],
-  ["h3","Leisure & entertainment"],
-  ["cards",[
-    ["Cinemas","In major cities such as Riyadh, Jeddah and Dammam. A standard ticket costs about SAR 40–80."],
-    ["Shopping malls","Popular for shopping, eating and meeting friends. Many have restaurants, cinemas, cafés, bowling and family centres."],
-    ["Restaurants & cafés","A simple meal costs about SAR 15–50. A mid-range meal for two costs considerably more."],
-    ["Parks & outdoors","Parks, beaches, desert trips, walking and camping are cheap. Transport, equipment or tours add cost."],
-    ["Theme parks","Amusement parks, water parks, indoor play centres and bowling. Prices depend on the venue and ticket."],
-    ["Culture & festivals","Museums, heritage areas, exhibitions, markets, concerts and seasonal festivals. Some are free."],
-    ["Sports & fitness","Gyms, pools, sports clubs and events. Costs depend on membership and facilities."]
-  ]],
-  ["src",[["Wise: cost of living in Saudi Arabia","https://wise.com/gb/cost-of-living/saudi-arabia"]]]
-]},
-
-{ id:"budget", group:"money", title:"Expense calculator", icon:"calc",
-  intro:"Enter your city, home and family to estimate your monthly costs. Add your salary to see what is left.",
-  blocks:[
-  ["calc",{
-    city:"City", home:"Home", adults:"Adults", children:"Children",
-    eat:"Eating out", eatOpts:["Rarely","Sometimes","Often"],
-    transport:"Getting around", tOpts:["Public transport","Own car"], km:"Km driven per month",
-    levy:"I pay the dependent fee (private-sector job)", salary:"Monthly salary, SAR (optional)", salaryPh:"e.g. 12000",
-    total:"Estimated monthly expenses", left:"Left after expenses", short:"Short each month", perYear:"per year",
-    lines:{rent:"Rent",food:"Groceries",dining:"Eating out",utils:"Utilities & phones",transport:"Transport",levy:"Dependent fee"},
-    note:"An estimate from the averages in this guide, adjusted by each city's cost index. Car cost counts petrol only (about 8 L per 100 km at SAR 2.25/L). School fees are not included. Makkah is estimated as 37% below Riyadh (livingcost.org), since Wise has no Makkah figure.",
-    homes:[["1-bedroom, city centre",2207],["1-bedroom, outside centre",1579],["3-bedroom, city centre",3502],["3-bedroom, outside centre",2399]],
-    cities:[["Riyadh",7308],["Buraydah",5629],["Al Khobar",5525],["Jeddah",5486],["Dammam",4936],["Madinah",4801],["Makkah",4628],["Jubail",4395]]
-  }]
-]},
-
-{ id:"health", group:"before", title:"Health care", icon:"heart",
-  intro:"Check your vaccinations, medicines and medical exams before you travel, and use private hospitals once you arrive.",
-  blocks:[
-  ["h3","Required vaccinations (if they apply to you)"],
-  ["p","Carry an official international vaccination certificate if you are in any of these groups:"],
-  ["ul",[
-    "**Yellow fever:** anyone older than 9 months arriving from a country with yellow fever risk. Take it at least 10 days before arrival.",
-    "**Polio:** travellers from countries with active poliovirus (such as Afghanistan, Pakistan, Nigeria and others in Africa and Asia). Proof of oral or inactivated vaccine at least 4 weeks before arrival.",
-    "**Meningococcal meningitis (ACWY):** required on a Hajj or Umrah visa, for seasonal workers in pilgrimage areas, or where your work visa rules require it. At least 10 days before arrival.",
-    "**School-age children:** Saudi schools need up-to-date records (MMR, DTaP, polio, hepatitis B, varicella) before enrolment."
-  ]],
-  ["h3","Recommended for expats"],
-  ["ul",[
-    "**Routine:** MMR, Tdap, chickenpox, seasonal flu and COVID-19.",
-    "**Hepatitis A & B:** for long-term residents who work in healthcare.",
-    "**Typhoid:** for long stays or travel to small towns and rural areas.",
-    "**Rabies:** if you work around animals or spend a lot of time outdoors."
-  ]],
-  ["h3","Medical screening for residency (Iqama)"],
-  ["p","A work or residency visa needs a medical exam. Take it at an approved GAMCA/Wafid clinic before you travel, and again after arrival. It checks for infectious diseases such as HIV, hepatitis B and C, and tuberculosis."],
-  ["h3","Bringing medicines"],
-  ["ul",[
-    "**Controlled medicines:** for narcotic or psychotropic drugs, apply for electronic clearance in the SFDA Controlled Drug System before you travel.",
-    "**Other prescriptions:** carry no more than a 90-day supply, in original packaging, with a prescription or medical report from the last 6 months showing diagnosis, drug name and dose.",
-    "Foreign prescriptions cannot be filled in Saudi pharmacies. A local doctor needs to reissue them."
-  ]],
-  ["h3","Hospitals, pharmacies & apps"],
-  ["cards",[
-    ["Private hospitals","Public Ministry of Health hospitals mostly serve citizens, so expats usually use private care: Dr. Sulaiman Al Habib, Saudi German Health, Mouwasat and Dallah. Almost all doctors speak English."],
-    ["Pharmacies","Nahdi and Al-Dawaa are on almost every street, often open 24/7. Prescription medicines and antibiotics need a local e-prescription."],
-    ["Sehhaty app","The Ministry of Health app: your health wallet, vaccination records and sick-leave certificates."]
-  ]],
-  ["src",[["MOH: Umrah health regulations (PDF)","https://www.moh.gov.sa/en/HealthAwareness/Pilgrims-Health/Documents/Health-Regulations-Umrah-EN.pdf"]]]
-]},
-
-{ id:"insurance", group:"before", title:"Insurance", icon:"shield",
-  intro:"Health insurance and third-party car insurance are required by law for expats. All insurers are licensed by the Insurance Authority and follow Sharia-compliant models.",
-  blocks:[
-  ["h3","Health insurance"],
-  ["ul",[
-    "Your residency depends on it. Without an approved policy linked to your ID you cannot get a work visa, issue your Iqama or renew it.",
-    "In the private sector your employer pays for your policy and for your dependents: spouse, sons under 25, and unmarried, unemployed daughters.",
-    "If you hire a driver or housekeeper, their insurance is your legal responsibility.",
-    "Even basic policies must cover inpatient and outpatient care, emergencies, maternity, and basic dental and optical, with at least a SAR 500,000 annual limit.",
-    "Expect about 20% co-pay for doctor visits, capped between SAR 100 and 500 depending on your plan and hospital.",
-    "Plans work only inside the Kingdom and end the day you leave your job."
-  ]],
-  ["note","Common insurers: Bupa Arabia, Tawuniya, Medgulf, Al Rajhi Takaful, Malath."],
-  ["h3","Car insurance"],
-  ["ul",[
-    "Every car needs at least Third-Party Liability (TPL). You cannot register a car, renew the Istimara or pass the yearly Fahas inspection without an active policy linked to Absher and traffic records.",
-    "TPL covers injury, death and property damage you cause to others, up to SAR 10 million per accident. It does not pay for your own car or your own medical bills.",
-    "After a minor accident, stay at the scene and report it in the Najm app or by calling 199033 so an investigator can issue the fault report you need to claim."
-  ]],
-  ["note","Common insurers: Al Rajhi Takaful, Tawuniya, Gulf Insurance Group (GIG), Medgulf, Walaa."]
-]},
-
-{ id:"weather", group:"life", title:"Weather & climate", icon:"sun",
-  intro:"Average highs and lows by season in °C. The coast is humid, the centre is dry, and the southern mountains stay cooler.",
-  blocks:[
-  ["weather",["City","Winter","Spring","Summer","Autumn"],[
-    ["Makkah",[33,19],[42,22],[44,29],[43,23]],
-    ["Jeddah",[31,19],[37,20],[39,26],[37,23]],
-    ["Jizan",[32,19],[39,20],[39,27],[38,21]],
-    ["Dammam",[24,10],[41,15],[45,28],[42,17]],
-    ["Al Khobar",[24,10],[41,15],[45,28],[42,17]],
-    ["Riyadh",[24,9],[39,15],[44,28],[40,16]],
-    ["Tabuk",[21,4],[35,10],[40,22],[37,11]],
-    ["Taif",[25,9],[34,13],[36,23],[35,12]],
-    ["Abha",[23,7],[30,11],[32,19],[31,10]],
-    ["Al Bahah",[21,7],[29,11],[32,20],[31,10]]
-  ]],
-  ["src",[["AccuWeather Saudi Arabia","https://www.accuweather.com/en/sa/saudi-arabia-weather"]]]
-]},
-
-{ id:"move", group:"before", title:"Plan your move", icon:"box",
-  intro:"A step-by-step plan from your home country to settling in Saudi Arabia, with a checklist you can tick off.",
-  blocks:[
-  ["phases",[
-    ["Before moving",["Receive and accept a job offer from a Saudi employer.","Review and sign the contract on the Qiwa platform.","Prepare your passport, certificates and police clearance.","Complete the medical exam through Wafid.","Apply for the work visa through your employer.","Book your flight and housing after the visa is approved.","Pack your belongings and essentials."]],
-    ["During the move",["Fly into Riyadh, Jeddah or Dammam international airport.","Complete immigration at the airport.","Complete biometric registration.","Check your passport for the 10-digit Border Number.","Buy a Saudi SIM card.","Arrange transport to your home."]],
-    ["After arrival",["Complete the Efada medical exam within the first two weeks.","Activate health insurance through your employer.","Complete your Iqama through your employer.","Activate Absher and Nafath.","Register your National Address with Saudi Post.","Open a Saudi bank account.","Arrange transport and learn your area."]]
-  ]],
-  ["checklist","move",[
-    ["Before departure",["Accept the job offer and sign the Qiwa contract","Check passport validity","Prepare and authenticate certificates","Get a police clearance certificate","Complete the Wafid medical exam","Receive the approved work visa","Book flight tickets","Arrange accommodation","Pack clothes and belongings","Make copies of important documents"]],
-    ["During travel",["Carry passport and work visa","Keep copies of employment documents","Complete airport immigration","Confirm your Border Number","Buy a Saudi SIM card","Arrange transport to your home"]],
-    ["After arrival",["Complete the Efada medical exam","Activate health insurance","Complete Iqama issuance","Activate Absher and Nafath","Register your National Address","Open a Saudi bank account","Arrange local transport","Find nearby supermarkets, hospitals and services"]]
-  ]],
-  ["h3","What to pack"],
-  ["ul",["Passport and visa documents","Employment contract and certificates","Clothes for a hot climate","Personal hygiene products","Essential personal belongings","Phone, charger and electronics","Important contacts and document copies"]],
-  ["h3","Expected timeline"],
-  ["table",["Stage","When"],[["Document preparation","Before departure"],["Visa processing","Before departure"],["Flight and arrival","After visa approval"],["Medical exam","First 14 days"],["Iqama issuance","Within 90 days"],["Final settlement","First 90 days"]]],
-  ["src",[["Saudi Expat Onboarding Checklist 2026","https://legalvisaservices.com/saudi-expat-onboarding-checklist-offer-to-iqama-2026/"]]]
-]},
-
-{ id:"first30", group:"settle", title:"Your first 30 days", icon:"calendar",
-  intro:"The first month is for legal paperwork, daily needs and getting used to your new home.",
-  blocks:[
-  ["phases",[
-    ["Week 1 · Days 1–7: arrival & legal steps",["Complete immigration at the airport.","Check and keep your 10-digit Border Number.","Buy a SIM card from STC, Mobily or Zain.","Do the medical exam at an approved centre through Efada.","Make sure your employer activates health insurance.","Follow up with HR on your residency."]],
-    ["Week 2 · Days 8–14: residency & ID",["Follow up with your employer on Iqama issuance through Muqeem.","Activate Absher and Nafath after you get your Iqama.","Keep digital and paper copies of documents.","Check your personal details are correct in official systems.","Learn how to use government services online."]],
-    ["Week 3 · Days 15–21: money & home",["Register your National Address with Saudi Post (SPL).","Open a Saudi bank account.","Get your IBAN and share it with your employer for salary.","Arrange permanent accommodation.","Register your rental contract on Ejar.","Find nearby supermarkets, pharmacies, hospitals and transport."]],
-    ["Week 4 · Days 22–30: daily life",["Get to know your city and nearby services.","Learn your local transport options.","Plan your monthly budget.","Learn local customs and workplace culture.","Finish any remaining residency or work steps.","Build a daily routine."]]
-  ]]
-]},
-
-{ id:"schedule", group:"life", title:"Weekly schedule & opening hours", icon:"clock",
-  intro:"The workweek is Sunday to Thursday. The weekend is Friday and Saturday, to make room for Friday prayer.",
-  blocks:[
-  ["table",["Place","Typical hours"],[
-    ["Shops & malls","About 9:30–10:00 AM until 11:00 PM or midnight, sometimes 1:00 AM on Thursday and Friday nights"],
-    ["Friday mornings","Most shops, malls and some restaurants close for Jumu'ah prayer and open after about 1:30 PM"],
-    ["Cafés","From 6:00–7:00 AM for commuters"],
-    ["Restaurants","About 12:00–1:00 PM until midnight or 1:00 AM. Many fast-food places are open 24/7"],
-    ["Banks & government offices","Sunday to Thursday, 9:30 AM–4:30 PM. Some mall branches open in the evening"],
-    ["Supermarkets (Tamimi, Danube, Panda, Carrefour, Lulu)","About 7:00–8:00 AM until 1:00–2:00 AM. Many flagship branches are 24/7"],
-    ["Corner stores (baqalas)","6:00–7:00 AM until midnight–1:00 AM, sometimes closing in the hottest afternoon hours"]
-  ]]
-]},
-
-{ id:"transport", group:"settle", title:"Transportation", icon:"bus",
-  intro:"Cities are built around cars, but metro, trains and ride-hailing make it easy to get around without one.",
-  blocks:[
-  ["table",["Item","Average price (SAR)"],[["One-way public transport ticket","3.82"],["Monthly transport pass","134.81"],["Petrol (1 litre)","2.25"],["Taxi starting fare","9.60"],["Taxi per kilometre","9.60"]]],
-  ["cards",[
-    ["Metro","Riyadh Metro has six lines and 85 stations, linking the airport, business districts and key areas."],
-    ["Buses","SAPTCO connects cities and regions. Big cities also have local bus networks."],
-    ["Trains","Haramain High-Speed Railway (Makkah, Jeddah, Madinah), East Train (Riyadh–Dammam) and North Train (Riyadh to the north)."],
-    ["Taxis & ride-hailing","Taxis and app rides are everywhere and convenient inside cities."],
-    ["Cars & rentals","Private cars are the most popular choice. Rentals are at airports and in major cities."]
-  ]],
-  ["table",["App","Use"],[["Uber","Ride-hailing"],["Careem","Ride-hailing"],["Bolt","Ride-hailing"],["Jeeny","Ride-hailing"],["Darb","Riyadh public transport and journey planning"],["HHR Train","Haramain train bookings"]]],
-  ["table",["Route","Options"],[["Riyadh – Jeddah","Flights and road"],["Riyadh – Dammam","Train, flights and road"],["Makkah – Jeddah","High-speed train, buses and cars"],["Makkah – Madinah","High-speed train, buses and cars"],["Riyadh – northern regions","Train, flights and road"]]],
-  ["h3","Main international airports"],
-  ["ul",["King Khalid International Airport, Riyadh","King Abdulaziz International Airport, Jeddah","King Fahd International Airport, Dammam","Prince Mohammad bin Abdulaziz International Airport, Madinah","Abha International Airport, Abha"]],
-  ["src",[["Visit Saudi: getting around","https://www.visitsaudi.com/en"]]]
-]},
-
-{ id:"stories", group:"culture", title:"Expat stories", icon:"chat",
-  intro:"Learn from people who already live here.",
-  blocks:[
-  ["p","Expat Arrivals features interviews with long-term residents of Saudi Arabia. Read about their daily life and note the advice they give."],
-  ["src",[["Expat Arrivals: Saudi Arabia","https://www.expatarrivals.com/middle-east/saudi-arabia"]]]
-]},
-
-{ id:"services", group:"settle", title:"Relocation services", icon:"handshake",
-  intro:"Agencies and companies that can help with your arrival.",
-  blocks:[
-  ["cards",[
-    ["EER Middle East","Corporate and family relocation: area orientation, home and school search, utilities, bank accounts, driving licence conversion and pet relocation."],
-    ["HelpXpat Relocations","Riyadh, Jeddah, Dammam, Al Khobar and Madinah: Iqama and visa support, certificate attestation, house hunting and cross-cultural training."],
-    ["6thMove Relocations","GCC employee moves with airport reception, lease negotiation, school admission and city orientation."],
-    ["Expatia","Monthly subscription from SAR 150 for settling-in tasks, home finding, school placement and expat events."],
-    ["Delight International Movers","International household shipping plus settling-in checklists, internet and utility setup and local registrations."]
-  ]]
-]},
-
-{ id:"communities", group:"culture", title:"Communities", icon:"users",
-  intro:"Saudi Arabia has about 35 million people, and about 40% are expats. There is a community for almost everyone.",
-  blocks:[
-  ["h3","Religious communities"],
-  ["ul",[
-    "**Muslim communities:** Sunni and Shia communities meet at mosques and Islamic centres, homes, cafés, parks and campuses, with a large online community.",
-    "**Christian communities:** over 2 million Christian expats, mainly from the Philippines, India, the Middle East, Europe and North America. Public churches are not permitted, so groups meet privately in homes, compounds and diplomatic quarters (Catholic, Eastern Orthodox and Protestant)."
-  ]],
-  ["h3","The Arab community"],
-  ["p","Arab expats from Egypt, Syria, Yemen, Jordan, Palestine, Sudan, Lebanon, Algeria and more share a language and a family-centred social life: weekend gatherings, istiraha rentals, late-night cafés and restaurant outings. Daily life follows prayer times, Ramadan nights and Eid, and Ramadan dinners are a highlight of the year."],
-  ["h3","Groups to join"],
-  ["cards",[
-    ["Women's & international","Riyadh International Women's Association (RIWA) and Jeddah International Women's Association."],
-    ["Running & cycling","Riyadh Road Runners, Jeddah Running Community, Riyadh Wheelers and Desert Trail Runners."],
-    ["Team sports","Saudi Arabian Cricket Federation leagues, Riyadh Rugby Football Club, Jeddah Rugby, Riyadh GAA and Arabian Knights football."],
-    ["Hash House Harriers","Social running and walking: Riyadh, Jeddah and Dhahran chapters."],
-    ["Desert, diving & golf","Red Sea Divers, Jeddah scuba clubs, Saudi Desert Off-Roaders, Dirab Golf & Country Club, Riyadh Golf Club and Rolling Hills Golf Club."],
-    ["Compounds","Arizona Golf Resort, Kingdom City, Al Nakhla, Al Hamra Oasis (Riyadh), Sierra Village, Al Basateen (Jeddah) and ARAMCO Camp (Dhahran) have their own clubs and youth teams."],
-    ["Arts, speaking & tech","Toastmasters (English and Arabic), Riyadh Theatre Group, InterNations (Riyadh, Jeddah, Khobar), Google Developer Groups and start-up meetups via Monsha'at and The Garage."]
-  ]]
-]},
-
-{ id:"schooling", group:"settle", title:"Schooling & education", icon:"book",
-  intro:"The Saudi system runs from optional kindergarten to university, with public and private schools.",
-  blocks:[
-  ["table",["Stage","Length","Details"],[
-    ["Kindergarten","Optional","Ages 3–5. Prepares children for school."],
-    ["Primary","6 years","From about age 6, grades 1–6. Basic subjects and skills."],
-    ["Intermediate","3 years","Grades 7–9."],
-    ["Secondary","3 years","Grades 10–12. General or specialised tracks."],
-    ["Higher education","University","Bachelor's, master's and doctoral degrees."]
-  ]],
-  ["table",["Degree","Typical length"],[["Diploma","1–2 years"],["Bachelor's","4 years"],["Engineering","Usually 5 years"],["Medicine","Usually 6+ years"],["Master's","1–2 years"],["PhD","3+ years"]]],
-  ["table",["Public schools","Private schools"],[["Government-funded","Privately funded"],["Free","Tuition fees"],["National curriculum","National or international curricula"],["Taught in Arabic","English or other languages, depending on the curriculum"]]],
-  ["p","**Vocational and technical education** covers engineering and industry, agriculture, business, manufacturing, technical skills and IT."],
-  ["p","**National curriculum subjects:** Arabic, Islamic studies, mathematics, science, English, social studies, digital skills and physical education."],
-  ["src",[["Scholaro: Saudi education system","https://www.scholaro.com/db/Countries/Saudi-Arabia/Education-System"]]]
-]},
-
-{ id:"banking", group:"money", title:"Banking", icon:"bank",
-  intro:"You need an Iqama and a National Address to open an account. Saudi banks are highly digital.",
-  blocks:[
-  ["cards",[
-    ["Saudi National Bank (SNB)","The largest bank. Personal, corporate and investment banking, with strong digital lending and mobile banking."],
-    ["Al Rajhi Bank","One of the world's largest Islamic banks. Sharia-compliant services and advanced digital banking."],
-    ["Saudi Awwal Bank (SAB)","Personal and corporate banking with AI and digital services."],
-    ["Riyad Bank","Retail, corporate and investment banking with a focus on digital innovation."],
-    ["Alinma Bank","Islamic bank for personal and corporate customers."],
-    ["Banque Saudi Fransi (BSF)","Retail and corporate banking with modern mobile and online services."],
-    ["Arab National Bank (ANB)","Personal, business and treasury services."],
-    ["Bank Albilad","Islamic bank for retail, SME and corporate customers."],
-    ["Gulf International Bank (GIB)","Corporate and wholesale banking, plus its digital brand meem."],
-    ["Saudi Investment Bank (SAIB)","Corporate, retail and investment banking."]
-  ]],
-  ["table",["Document","Why"],[["Valid Iqama","Official ID"],["Passport","Identity and nationality"],["National Address","Proof of address"],["Mobile number","Verification and contact"],["Employment information","Occupation and income"],["Salary information","Source of income"],["Application form","Registration"]]],
-  ["table",["Customer","Main ID needed"],[["Saudi citizens","National ID"],["GCC citizens","GCC national ID and address"],["Expat employees","Valid Iqama and address"],["Expat dependents","Valid dependent Iqama and bank requirements"],["Companies","Commercial registration, licences and authorised representative documents"]]],
-  ["p","**Services:** current and savings accounts, salary transfers, debit and credit cards, local and international transfers, mobile and online banking, financing, currency exchange, bill and government payments, remittances."],
-  ["src",[["Synapse Analytics: top 10 Saudi banks","https://synapse-analytics.io/blog/top-10-established-banks-modernizing-saudi-arabias-banking-sector"]]]
-]},
-
-{ id:"emergency", group:"life", title:"Emergency numbers", icon:"phone",
-  intro:"Save these before you need them. 112 works even without a SIM card.",
-  blocks:[
-  ["phones",[
-    ["Unified emergency","911","Police, ambulance and fire in Riyadh, Makkah, Madinah and the Eastern Province"],
-    ["Kingdom-wide emergency","112","Nationwide. Works without a SIM card or network"],
-    ["Police","999","Crime and immediate threats"],
-    ["Ambulance (Red Crescent)","997","Life-threatening medical emergencies"],
-    ["Civil Defense & fire","998","Fire, gas leaks, floods, rescue"],
-    ["Air ambulance","123","Remote or critical medical evacuation"],
-    ["Border Guard & Coastguard","994","Sea rescue and border incidents"]
-  ]],
-  ["h3","Road & traffic"],
-  ["phones",[
-    ["Traffic police (Muroor)","993","Accidents with injuries or uninsured vehicles"],
-    ["Najm (insured accidents)","920000560","Minor accidents with no injuries"],
-    ["Highway patrol","996","Breakdowns and accidents outside cities"],
-    ["Ministry of Transport","938","Road hazards and damage"]
-  ]],
-  ["h3","Health, utilities & hotlines"],
-  ["phones",[
-    ["Ministry of Health","937","24/7 medical advice and hospital questions"],
-    ["Electricity emergency","933","Power cuts and electrical hazards"],
-    ["Municipal services (Balady)","940","Water leaks, sanitation, public hazards"],
-    ["Natural disasters","966","Severe weather and disasters"],
-    ["Narcotics control","995","Report drug crimes"],
-    ["General Intelligence","985","National security threats"],
-    ["Commercial violations","1900","Consumer fraud and complaints"],
-    ["Anti-corruption (Nazaha)","19991","Report corruption"]
-  ]],
-  ["src",[["Saudi National Portal (GOV.SA)","https://my.gov.sa/en"]]]
-]},
-
-{ id:"apps", group:"settle", title:"Essential apps", icon:"apps",
-  intro:"Most government and daily services in Saudi Arabia run through apps. Install these early.",
-  blocks:[
-  ["table",["App","What it does"],[
-    ["Nafath","National digital ID to log in to banks and government portals"],
-    ["Absher","Ministry of Interior: Iqama, visas and driving licence"],
-    ["Tawakkalna","Digital wallet with official IDs and driving licence"],
-    ["Sehhaty","Ministry of Health: appointments, lab results, prescriptions"],
-    ["Qiwa","Review and sign your employment contract"],
-    ["Ejar","Approve your official rental contract"],
-    ["SPL (Saudi Post)","Register your National Address"]
-  ],"Government & identity"],
-  ["table",["App","What it does"],[
-    ["stc pay / urpay / barq","Instant transfers, splitting bills, sending money abroad"],
-    ["Your bank app","Accounts and bill payments through SADAD"],
-    ["Apple Pay / mada Pay","Contactless payment almost everywhere"]
-  ],"Banking & payments"],
-  ["table",["App","What it does"],[
-    ["Uber & Careem","Ride-hailing in major cities"],
-    ["Waze & Google Maps","Driving, traffic and speed camera alerts"],
-    ["Riyadh Metro / Darb","Riyadh metro and buses"]
-  ],"Transport"],
-  ["table",["App","What it does"],[
-    ["HungerStation & Jahez","Restaurant delivery"],
-    ["Ninja & Nana","Groceries in under 30 minutes"],
-    ["Noon & Amazon.sa","Online shopping, next-day delivery"],
-    ["Haraj","Buy and sell used furniture and cars"]
-  ],"Food & shopping"]
-]},
-
-{ id:"telecom", group:"settle", title:"SIM cards & internet", icon:"wifi",
-  intro:"Buy a visitor SIM at the airport, then switch to a permanent one with your Iqama.",
-  blocks:[
-  ["cards",[
-    ["stc","The largest carrier, with the fastest 5G and the best rural and highway coverage."],
-    ["Mobily","Strong city coverage and reliable pricing."],
-    ["Zain KSA","Good-value data bundles and plug-and-play 5G home routers."],
-    ["Budget carriers","Virgin Mobile, FRiENDi, Lebara and Salam: cheaper prepaid plans and low international rates."]
-  ]],
-  ["ul",[
-    "**At the airport:** buy a visitor SIM with your passport and Border Number. Update it once you have your Iqama or it will be deactivated.",
-    "**With an Iqama:** register permanent SIMs and eSIMs with your Iqama, Nafath and a fingerprint scan.",
-    "**SIM limit:** expats can have 2 prepaid SIMs per carrier. Check numbers linked to your ID on the CST Mutasil portal.",
-    "**Before leaving for good:** cancel all postpaid and home internet contracts to avoid unpaid bills.",
-    "**Home internet:** fibre (stc, Mobily, Salam) if your building has a fibre box, or a 5G router (Zain, stc, Mobily) for instant setup.",
-    "**Internet calls:** WhatsApp and FaceTime calls are blocked. Use Zoom, Microsoft Teams, Botim or IMO."
-  ]]
-]},
-
-{ id:"holidays", group:"life", title:"National & religious holidays", icon:"star",
-  intro:"Official public holidays set by the Ministry of Human Resources and Social Development (HRSD).",
-  blocks:[
-  ["table",["Holiday","Type","Date","Notes"],[
-    ["Founding Day","National","22 February","1 day. Marks the First Saudi State in 1727."],
-    ["Eid al-Fitr","Religious","1–4 Shawwal","4 days, after Ramadan, set by moon sighting. Expected 9–12 March 2027."],
-    ["Arafat Day & Eid al-Adha","Religious","9–12 Dhu al-Hijjah","4 days, during Hajj. Expected 15–18 May 2027."],
-    ["Saudi National Day","National","23 September","1 day. Celebrates the unification of the Kingdom in 1932."]
-  ]]
-]},
-
-{ id:"norms", group:"life", title:"Public rules & etiquette", icon:"scale",
-  intro:"Knowing the rules keeps you safe from fines and helps you fit in.",
-  blocks:[
-  ["h3","Prayer times & business hours"],
-  ["ul",["Some small shops, pharmacies and service counters pause for 5–20 minutes at prayer times.","On Fridays most businesses close for about 1.5–2 hours around midday (about 11:30 AM–1:30 PM) for Jumu'ah prayer."]],
-  ["h3","Dress code"],
-  ["ul",[
-    "**Abaya & hijab:** foreign women do not have to wear them in public, except in mosques and some government offices and courts. Many keep a light open abaya for conservative areas and traditional markets.",
-    "**Modest dress:** men and women should avoid sheer fabrics, tank tops, and shorts or skirts above the knee in malls, streets and government buildings.",
-    "**Offensive prints:** clothes with profanity, offensive symbols, or drug or alcohol references are banned under the Public Decorum Charter and can be fined.",
-    "**Swimwear:** normal swimwear is fine at private beaches, resorts and compounds. Public beaches need modest swimwear."
-  ]],
-  ["h3","Public behaviour"],
-  ["ul",[
-    "**Affection:** married couples holding hands is accepted in modern areas. Kissing or hugging in public is prohibited and can be fined.",
-    "**Photos:** never photograph people, especially women and families, without permission. Do not photograph government buildings, military sites, palaces or checkpoints.",
-    "**Noise & queues:** loud music near homes or in cars at prayer times, and cutting in line, can be fined.",
-    "**Mixed spaces:** restaurants, cafés and malls are not segregated by law. Mosques, some wedding halls and older eateries keep separate sections."
-  ]],
-  ["h3","Strictly prohibited"],
-  ["ul",[
-    "**Alcohol & pork:** illegal everywhere. Do not bring them, or food containing them, in your luggage.",
-    "**Drugs & some medicines:** narcotics carry severe penalties, including the death penalty. Carry prescriptions for personal medicines: some painkillers, sleeping pills and ADHD or anxiety medicines are controlled.",
-    "**Language & gestures:** swearing, obscene gestures, or insulting religion or officials, in person or online, can lead to fines, arrest or deportation."
-  ]],
-  ["h3","Everyday etiquette"],
-  ["ul",[
-    "**Right hand:** use your right hand to eat, shake hands, pass money and accept coffee or tea.",
-    "**Greetings:** wait for a Saudi woman to offer her hand first. Many prefer a hand on the heart and a nod.",
-    "**Gahwa & dates:** accept at least one small cup of Arabic coffee. Gently shake the empty cup side to side when you have had enough."
-  ]]
-]},
-
-{ id:"culture", group:"culture", title:"Culture, history & traditions", icon:"palm",
-  intro:"National symbols, clothing, food and a few fun facts to share with family back home.",
-  blocks:[
-  ["h3","National symbols"],
-  ["cards",[
-    ["Anthem","Aash Al-Malik (Long Live the King), written by Ibrahim Khafaji and composed by Tariq Abdul Hakim."],
-    ["Animals","The Arabian camel, and sometimes the Arabian oryx and Arabian horse. The national bird is the falcon."],
-    ["Tree & flower","The date palm, and the Arfaj, a yellow desert shrub."]
-  ]],
-  ["h3","Traditional clothing"],
-  ["ul",[
-    "**Thobe:** a long robe for men, usually white cotton in summer and darker wool in winter.",
-    "**Ghutra & shemagh:** a plain white or red-and-white checked headscarf, held by a black cord called an agal.",
-    "**Bisht:** a gold-trimmed cloak worn over the thobe at weddings, Eid and formal events.",
-    "**Abaya & tarha:** a loose cloak with a headscarf for women. Modern abayas come in many colours and cuts.",
-    "**Regional dresses:** embroidered dresses such as Thobe Al-Nashil (Najd and Eastern Province) and colourful Aseer dresses, worn at weddings and festivals such as Founding Day."
-  ]],
-  ["h3","Traditional dishes"],
-  ["cards",[
-    ["Kabsa","Spiced basmati rice with lamb, chicken, fish or camel. The best-known Saudi dish."],
-    ["Jareesh","Officially named the national dish by the Culinary Arts Commission. Crushed wheat slow-cooked with broth, yoghurt and spiced meat."],
-    ["Regional favourites","Saleeg (Hejaz), Haneeth (Aseer), Marqooq (Najd) and Kleija date pastries (Al Qassim)."]
-  ]],
-  ["h3","Fun facts"],
-  ["ul",["Rub' al Khali is the largest continuous sand desert in the world.","It snows in the northern region of Tabuk.","Camels have their own passports and beauty pageants.","Falcons are allowed to fly in airplane cabins.","Thousands of camels are auctioned every day at the Al-Janadriyah and Riyadh camel markets."]]
-]},
-
-{ id:"places", group:"culture", title:"Places to visit", icon:"map",
-  intro:"History, modern cities, beaches, mountains and desert. Here is where to start.",
-  blocks:[
-  ["places",[
-    ["AlUla","ULH",["Desert landscapes and ancient history","Elephant Rock and the Nabataean tombs of Hegra","The mirrored Maraya building"]],
-    ["Riyadh","RUH",["City views from Kingdom Centre Tower","Diriyah and its traditional architecture","Boulevard City for shows and shopping"]],
-    ["Jeddah","JED",["Walk the Jeddah Corniche","Al-Balad, the historic old town","The Red Sea waterfront"]],
-    ["Abha","AHB",["Green mountains and cooler weather","The traditional village of Rijal Almaa","The nature of Asir"]],
-    ["Taif","TIF",["Famous rose gardens","Mountain views in Al-Hada","The historic Shubra Palace"]],
-    ["Dammam & Al Khobar","DMM",["Beaches and the Khobar Corniche","Ithra cultural centre in Dhahran"]]
-  ]],
-  ["table",["Also worth visiting","Why"],[["Edge of the World","Cliffs and wide desert views"],["Al-Ahsa Oasis","Palm groves and green landscapes"],["Madinah","Important Islamic and historic sites"],["Farasan Islands","Islands and marine life"],["Tabuk","Mountains, valleys and landmarks"]]]
-]},
-
-{ id:"housing", group:"settle", title:"Housing", icon:"home",
-  intro:"Most newcomers start in a furnished apartment, then choose a long-term home once they know the city.",
-  blocks:[
-  ["cards",[
-    ["Apartments","Popular with singles, couples and small families. Many sizes and prices."],
-    ["Private villas","For larger families who want space, privacy and outdoor areas."],
-    ["Residential compounds","Gated communities with pools, gyms, gardens and security. Usually more expensive."],
-    ["Furnished apartments","Easy for newcomers who need a temporary home first."]
-  ]],
-  ["h3","Popular areas"],
-  ["ul",["**Riyadh:** Al Malqa and Al Olaya. Modern, near malls, restaurants and business districts.","**Jeddah:** Al Hamra and Al Rawdah. Near shopping, restaurants and the Red Sea.","**Al Khobar:** Al Aqrabiyah and Al Rakah. Close to services and shops."]],
-  ["table",["Housing type","Estimated yearly cost"],[["Basic apartment","SAR 20,000–35,000"],["Modern apartment","SAR 35,000–70,000"],["Family apartment","SAR 50,000–100,000"],["Private villa","SAR 70,000–150,000"],["Residential compound","SAR 100,000–250,000+"]]]
-]}
-]};
-
-</script>
-<script>
-window.CONTENT = window.CONTENT || {};
-window.CONTENT.ar = {
-ui: {
-  dir: "rtl",
-  brandTag: "دليلك للعيش في السعودية",
-  heroEyebrow: "دليل المقيمين · إصدار 2026",
-  heroTitle: "تنتقل إلى السعودية؟ ابدأ <em>وجهتك</em> من هنا.",
-  heroLead: "التأشيرات، والرواتب، والسكن، والصحة، والتطبيقات، والحياة اليومية. كل ما تحتاجه في سنتك الأولى في المملكة، في مكان واحد.",
-  heroCta: "تصفّح الدليل",
-  heroCta2: "افتح قائمة الانتقال",
-  contents: "المحتويات",
-  onThisPage: "الأقسام",
-  search: "ابحث في الدليل",
-  searchPh: "مثلاً: إقامة، إيجار، 997…",
-  noResults: "لا يوجد قسم يطابق هذه الكلمة.",
-  home: "الرئيسية", prev: "السابق", next: "التالي", menu: "إظهار أو إخفاء القائمة",
-  source: "المصدر",
-  sources: "المصادر",
-  copy: "نسخ",
-  copied: "تم النسخ",
-  done: "مكتملة",
-  reset: "إعادة ضبط القائمة",
-  perMonth: "ريال / شهرياً",
-  filter: "ابحث في الوظائف",
-  filterPh: "اكتب اسم الوظيفة…",
-  backTop: "العودة للأعلى",
-  foot: "المعلومات تتغير باستمرار. تأكد دائماً من الأنظمة الرسمية عبر البوابة الحكومية المختصة قبل أي إجراء.",
-  facts: [["24", "موضوعاً"], ["40%", "من السكان مقيمون"], ["0%", "ضريبة على الرواتب"], ["15%", "ضريبة القيمة المضافة"]],
-  passFrom: "CAI", passFromCity: "القاهرة", passTo: "RUH", passToCity: "الرياض",
-  passLabel: "رحلة انتقال", passRows: [["التأشيرة","عمل"],["الإقامة","90 يوماً"],["الفحص","14 يوماً"],["البنك","الأسبوع 3"]]
-},
-groups: [
-  ["before", "قبل الانتقال"],
-  ["money", "العمل والمال"],
-  ["settle", "الاستقرار"],
-  ["life", "الحياة اليومية"],
-  ["culture", "الثقافة والمجتمع"]
-],
-sections: [
-
-{ id:"visa", group:"before", title:"معلومات التأشيرات", icon:"passport",
-  intro:"في السعودية تأشيرات قصيرة للزيارة والأعمال والأغراض الدينية، ومسارات طويلة تنتهي بالإقامة.",
-  blocks:[
-  ["h","التأشيرات قصيرة المدة"],
-  ["h3","1. تأشيرات السياحة والزيارة العامة"],
-  ["cards",[
-    ["التأشيرة السياحية","إلكترونية، أو عند الوصول، أو عبر السفارة/تأشير. للترفيه والفعاليات والسياحة وأداء العمرة (خارج موسم الحج). غالباً متعددة الدخول لمدة سنة مع إقامة حتى 90 يوماً في كل زيارة، أو تأشيرة دخول واحد لمدة 90 يوماً مع إقامة 30 يوماً. يقدّم مواطنو الدول المؤهلة، وحاملو تأشيرات أمريكا وبريطانيا وشنغن السارية أو إقامة خليجية، إلكترونياً عبر روح السعودية، والبقية عبر تأشير أو القنصليات."],
-    ["تأشيرة الباقة السياحية","تأشيرة إلكترونية فورية لدخول واحد، صالحة 3 أشهر، لمواطني الدول المؤهلة عند حجز باقة طيران وفندق عبر وكيل سفر معتمد من وزارة السياحة."],
-    ["تأشيرة الزيارة الشخصية","بكفالة مواطن سعودي لصديق أو معرفة دون علاقة تجارية أو عائلية. دخول واحد (90 يوماً) أو متعددة (سنة، حتى 90 يوماً في كل زيارة)."],
-    ["تأشيرة الزيارة العائلية","بكفالة مواطن أو مقيم نظامي لأقارب الدرجة الأولى أو المؤهلين. دخول واحد (90 يوماً) أو متعددة (سنة، بحد أقصى 90 يوماً في كل زيارة)."]
-  ]],
-  ["h3","2. تأشيرات الأعمال والعمل المؤقت"],
-  ["cards",[
-    ["تأشيرة زيارة الأعمال","لحضور الاجتماعات والمؤتمرات والمفاوضات أو استكشاف الشراكات. تتطلب دعوة من شركة سعودية أو غرفة تجارية، ولا تسمح بالعمل المأجور."],
-    ["تأشيرة المستثمر الزائر","تتيح للمستثمرين الأجانب زيارة المملكة لاستكشاف فرص الاستثمار دون دعوة ورقية محلية."],
-    ["تأشيرة العمل المؤقت","لوظائف قصيرة مرتبطة بمشروع، غالباً لمدة 3 أشهر قابلة للتمديد. يكفل صاحب عمل سعودي متخصصاً لمهمة محددة دون إصدار إقامة كاملة."],
-    ["تأشيرة العمل الموسمي","للعمالة المؤقتة في المواسم مثل خدمات الحج والزراعة والمهرجانات السياحية الكبرى."]
-  ]],
-  ["h3","3. تأشيرات العبور والتوقف"],
-  ["cards",[
-    ["تأشيرة العبور الجوي (التوقف)","للمسافرين عبر المطارات السعودية (مثل السعودية وطيران ناس) للدخول حتى 96 ساعة (4 أيام) للسياحة أو العمرة."],
-    ["تأشيرات العبور البري والبحري","للمسافرين براً عبر السعودية إلى دولة مجاورة، أو النزول لفترة قصيرة في ميناء سعودي خلال رحلة بحرية."]
-  ]],
-  ["h3","4. التأشيرات الدينية والخاصة"],
-  ["cards",[
-    ["تأشيرة العمرة","لأداء العمرة خارج موسم الحج، وتُرتّب غالباً عبر منصة نسك أو الشركات المعتمدة."],
-    ["تأشيرة الحج","لأداء فريضة الحج فقط في شهر ذي الحجة."],
-    ["تأشيرة العلاج","للمرضى القادمين إلى مستشفيات أو مراكز متخصصة لعلاج مجدول، وغالباً مع تأشيرة زيارة مرافق."],
-    ["التأشيرات الحكومية والدبلوماسية","للوفود الرسمية والدبلوماسيين والصحفيين والمشاركين في فعاليات ثقافية أو رياضية بدعوة من الجهات السعودية."]
-  ]],
-  ["h","التأشيرات طويلة المدة والإقامة"],
-  ["h3","1. تأشيرات العمل (تتحول إلى إقامة عمل)"],
-  ["p","تتطلب عرض عمل وكفيلاً سعودياً (صاحب عمل أو أسرة)، وتصدر عبر منصة التأشيرات السعودية."],
-  ["ul",[
-    "**تأشيرة عمل القطاع الخاص:** لموظفي الشركات السعودية، من المهنيين إلى الفنيين وعمال الخدمات.",
-    "**تأشيرة عمل القطاع الحكومي:** للمتخصصين والأكاديميين والأطباء والمستشارين الذين توظفهم جهة حكومية.",
-    "**تأشيرة العمالة المنزلية:** للعاملين داخل المنازل مثل عاملات المنزل والسائقين والمربيات والطهاة والممرضين.",
-    "**تأشيرة العمل الموسمي/المؤقت:** لأعمال قصيرة أو متوسطة المدة مثل عمليات الحج، ولا تمنح عادة إقامة طويلة."
-  ]],
-  ["h3","2. إقامة التابع"],
-  ["p","عندما يعمل أحد الوالدين أو الزوج/الزوجة في السعودية بإقامة عمل سارية، يمكن لأسرته المباشرة الحصول على إقامة تابع باسمه."],
-  ["ul",[
-    "**كيف تعمل:** يدخل التابع بتأشيرة إقامة عائلية، أو يُسجّل في أبشر إذا وُلد في السعودية، ويحصل على بطاقة مقيم خاصة مرتبطة بإقامة الكفيل.",
-    "**العمل:** إقامة التابع تمنح الإقامة النظامية والرعاية الصحية والتعليم، لكنها لا تسمح بالعمل. للعمل لاحقاً يلزم تصريح عمل منفصل عبر صاحب عمل.",
-    "**رسوم المرافقين الشهرية:** يدفع موظفو القطاع الخاص 400 ريال شهرياً (4,800 ريال سنوياً) عن كل تابع، مع تأمين طبي ساري. حاملو الإقامة المميزة معفون منها."
-  ]],
-  ["table",["الفئة","القاعدة"],[
-    ["أقل من 18","يبقى الأبناء والبنات في سجل الأسرة لدى الأب. عند 18 عاماً (ميلادياً) تفصلهم الجوازات في سجل إقامة مستقل، مع بقائهم على كفالة الأب."],
-    ["الأبناء 18 إلى 25","يبقون عادة على كفالة الأب حتى 25 عاماً، خصوصاً أثناء الدراسة. بعد 25 يجب نقل الكفالة إلى صاحب عمل أو إقامة مستقلة."],
-    ["البنات 18 فأكثر","تبقى البنت غير المتزوجة على كفالة والدها دون حد للعمر ما دامت إقامته سارية. بعد الزواج تنتقل الكفالة عادة إلى الزوج."]
-  ]],
-  ["h3","3. الإقامة المميزة (دون كفيل أو صاحب عمل)"],
-  ["p","يديرها مركز الإقامة المميزة، وتمنح سبعة مسارات إقامة طويلة أو دائمة دون كفيل محلي."],
-  ["table",["المسار","الشرط الأساسي"],[
-    ["غير محددة المدة","إقامة دائمة بناءً على الملاءة المالية ورسوم لمرة واحدة 800,000 ريال."],
-    ["محددة المدة","من سنة إلى 5 سنوات قابلة للتجديد، بناءً على الملاءة المالية و100,000 ريال سنوياً."],
-    ["مالك العقار","امتلاك عقار سكني غير مرهون في السعودية بقيمة 4 ملايين ريال على الأقل."],
-    ["المستثمر","استثمار 7 ملايين ريال على الأقل وتوفير 10 وظائف أو أكثر."],
-    ["رائد الأعمال","5 سنوات أو إقامة دائمة مشروطة للمؤسسين بترخيص من وزارة الاستثمار وتمويل معتمد (400,000 ريال أو 15 مليوناً فأكثر حسب الفئة)."],
-    ["الكفاءات الاستثنائية","حتى 5 سنوات قابلة للتجديد للتنفيذيين والباحثين ومتخصصي الصحة والعلوم بعقد سعودي مؤهل."],
-    ["الموهوبون","حتى 5 سنوات قابلة للتجديد لأصحاب الإنجازات المعترف بها في الثقافة أو الرياضة بتزكية من الوزارة المختصة."]
-  ]],
-  ["note","يستطيع حامل الإقامة المميزة كفالة عدد أكبر من أفراد الأسرة مقارنة بإقامة العمل: الزوج/الزوجات، والأبناء والبنات دون 25 عاماً، والوالدين."],
-  ["h3","4. تأشيرة الأعمال والمستثمر (تتحول إلى إقامة مستثمر)"],
-  ["p","إقامة قابلة للتجديد بكفالة الشركة، لمالكي الشركات السعودية المرخصة أو الشركاء أو المديرين العامين الأجانب، مع السماح بالملكية الأجنبية الكاملة في معظم القطاعات. على عكس الإقامة المميزة للمستثمر (7 ملايين ريال)، لا تتطلب رأس مال ضخماً، لكن ترخيص وزارة الاستثمار يتطلب عادة شركة أجنبية قائمة ما لم تنطبق عليك استثناءات الشركات الناشئة."],
-  ["steps",[
-    ["الترخيص","احصل على ترخيص استثمار من وزارة الاستثمار وسجل تجاري باسمك كمالك أو مدير عام."],
-    ["المنصات","فعّل حساباتك في الزكاة والضريبة والتأمينات وقوى، وقدّم على تأشيرات تنفيذية أو للمستثمر."],
-    ["الوصول","أنهِ إجراءات السفارة/تأشير في الخارج، ثم سافر واجتز الفحص الطبي المحلي واستلم إقامة المستثمر."]
-  ]],
-  ["ul",[
-    "**ارتباط مستمر:** إقامتك سارية ما دامت شركتك نشطة وملتزمة (الضرائب والتجديدات والسعودة).",
-    "**الأسرة:** يمكنك كفالة الزوجة والأبناء (البنات غير المتزوجات والأبناء دون 25) مع رسوم المرافقين 400 ريال شهرياً.",
-    "**تكلفة التأسيس:** تقريباً 5,000 إلى 20,000 ريال أو أكثر للترخيص والسجل والمنصات والإقامة والتأمين الصحي."
-  ]]
-]},
-
-{ id:"taxes", group:"money", title:"الضرائب", icon:"percent",
-  intro:"لا تفرض السعودية ضريبة على الرواتب. معظم ما تدفعه يكون عبر ضريبة القيمة المضافة، وضريبة الدخل لأصحاب الأعمال.",
-  blocks:[
-  ["stats",[["0%","ضريبة دخل على الرواتب"],["15%","ضريبة القيمة المضافة"],["20%","ضريبة الشركات على الأرباح الأجنبية"],["5%","ضريبة التصرفات العقارية"]]],
-  ["ul",[
-    "**دخل الوظيفة:** 0% ضريبة دخل شخصية. من يكسب راتباً فقط لا يقدّم عادة إقراراً ضريبياً.",
-    "**ضريبة القيمة المضافة:** 15% على معظم السلع والخدمات.",
-    "**الأعمال والعمل الحر:** يدفع غير السعوديين عادة 20% ضريبة دخل على صافي الربح المعدّل (أو على الحصة الأجنبية). أما الحصص السعودية والخليجية فتخضع للزكاة بنسبة 2.5%.",
-    "**الثروة والأرباح الرأسمالية والميراث:** لا توجد ضريبة ثروة أو هبات أو ميراث، ولا ضريبة عامة على الأرباح الرأسمالية للأفراد.",
-    "**العقار:** ضريبة تصرفات عقارية 5% على بيع العقارات، مع استثناءات مثل بعض الهبات بين الأقارب. توسعت أنظمة تملك غير السعوديين للعقار في يناير 2026 مع مناطق ورسوم وقيود محددة.",
-    "**ضريبة الاستقطاع:** المدفوعات من جهات سعودية إلى غير المقيمين (خدمات، إتاوات، أرباح) قد تخضع لاستقطاع من 5% إلى 20% حسب النوع والاتفاقيات الضريبية.",
-    "**الجهة والإقامة الضريبية:** تديرها هيئة الزكاة والضريبة والجمارك. تُعد مقيماً ضريبياً عادة إذا كان لك سكن دائم في السعودية وأقمت 30 يوماً على الأقل في السنة المالية، أو أقمت 183 يوماً على الأقل."
-  ]]
-]},
-
-{ id:"salaries", group:"money", title:"الرواتب", icon:"wallet",
-  intro:"متوسط الرواتب الشهرية بالريال السعودي. استخدمها كمرجع عند مقارنة عرض عمل.",
-  blocks:[
-  ["filter","sal"],
-  ["table2",["الوظائف الأعلى أجراً","شهرياً (ريال)"],[
-    ["الرئيس التنفيذي","56,324"],["مدير الدولة / مدير عام إقليمي","45,256"],["العضو المنتدب","44,749"],["مدير تقنية المعلومات","43,043"],["المدير الفني","37,048"],["مدير التسويق","36,807"],["المدير الاقتصادي / المالي","34,319"],["مدير الإنتاج","32,797"],["مدير مشاريع أول","31,267"],["مدير مركز الاتصال","30,575"],["مدير العمليات","30,541"],["طيار","28,770"],["مدير دار نشر","28,653"],["مستشار قانوني","28,440"],["مدير التطوير","28,135"],["مطوّر رئيسي","27,665"],["مدير الخدمات اللوجستية","27,379"],["مدير المبيعات","26,896"],["مدير التأجير","25,730"],["رئيس الإدارة القانونية","25,577"]
-  ],"sal"],
-  ["table2",["الوظائف الأقل أجراً","شهرياً (ريال)"],[
-    ["عامل نظافة","2,293"],["حمّال","2,344"],["مربية مقيمة","2,689"],["باحث استبيانات","2,770"],["موزع بريد","2,798"],["عامل عام","2,811"],["موظف شباك","2,994"],["خيّاطة","3,045"],["مضيفة استقبال","3,105"],["عامل محطة وقود","3,359"],["قاصّ أقمشة","3,400"],["منقذ / مدرب سباحة","3,440"],["خيّاط","3,471"],["إسكافي","3,481"],["حارس أمن","3,501"],["مشغّل رافعة شوكية","3,502"],["موظف استقبال","3,532"],["عامل رعاية حيوانات","3,552"],["نادل خدمة الغرف","3,562"],["مندوب توصيل","3,582"]
-  ],"sal"],
-  ["bars","متوسط الراتب الشهري حسب القطاع (ريال)",[
-    ["الإدارة العليا",35420],["الإدارة",14239],["البنوك",13378],["تقنية المعلومات",12723],["التأجير",12519],["التقنية والتطوير",12239],["الاتصالات",10980],["التأمين",9678],["التعدين والمعادن",9601],["البناء والعقار",9514],["المالية والمحاسبة",9284],["التعليم والبحث",9137],["الطب والرعاية الاجتماعية",8954],["الهندسة الميكانيكية",8877],["التجارة",8558],["الموارد البشرية",8009],["التسويق والإعلان",7671],["الإدارة المكتبية",7338],["الإنتاج",6686],["العمالة العامة",5532]
-  ]],
-  ["table",["الخبرة","شهرياً (ريال)"],[
-    ["حديث تخرج (0–2 سنة)","3,000–6,000"],["مبتدئ (1–3 سنوات)","4,000–8,000"],["متوسط (3–5 سنوات)","6,000–12,000"],["خبير (5–10 سنوات)","8,000–18,000"],["أول (10+ سنوات)","12,000–25,000+"],["الإدارة التنفيذية","25,000–55,000+"]
-  ]],
-  ["src",[["Paylab السعودية","https://saudiarabia.paylab.com/en/salaryinfo"]]]
-]},
-
-{ id:"cost", group:"money", title:"تكلفة المعيشة", icon:"cart",
-  intro:"تختلف التكلفة حسب المدينة والسكن ونمط الحياة. هذه متوسطات أسعار 2026.",
-  blocks:[
-  ["bars","التكلفة الشهرية التقديرية حسب المدينة (ريال)",[["الرياض",7308],["بريدة",5629],["الخبر",5525],["جدة",5486],["الدمام",4936],["المدينة المنورة",4801],["الجبيل",4395]]],
-  ["h3","السكن"],
-  ["table",["السكن","متوسط الإيجار الشهري"],[["غرفة نوم، وسط المدينة","2,207 ريال"],["غرفة نوم، خارج الوسط","1,579 ريال"],["3 غرف، وسط المدينة","3,502 ريال"],["3 غرف، خارج الوسط","2,399 ريال"]]],
-  ["h3","الطعام والبقالة"],
-  ["table",["الصنف","متوسط السعر"],[["حليب (لتر)","6 ريال"],["خبز (500 غ)","4 ريال"],["بيض (12)","9 ريال"],["جبن (كغ)","29 ريال"],["صدور دجاج (كغ)","29 ريال"],["لحم بقري (كغ)","48 ريال"],["تفاح (كغ)","8 ريال"],["برتقال (كغ)","8 ريال"],["بطاطس (كغ)","5 ريال"],["أرز (كغ)","8 ريال"],["طماطم (كغ)","8 ريال"],["موز (كغ)","9 ريال"],["ماء (1.5 لتر)","2 ريال"],["**البقالة الشهرية للفرد**","**814 ريال**"]]],
-  ["h3","المطاعم"],
-  ["table",["الصنف","متوسط السعر"],[["وجبة في مطعم اقتصادي","24 ريال"],["وجبة لشخصين في مطعم متوسط","144 ريال"],["وجبة سريعة","29 ريال"],["كابتشينو","13 ريال"],["**الأكل خارج المنزل شهرياً للفرد**","**407 ريال**"]]],
-  ["h3","الخدمات والاتصالات"],
-  ["table",["البند","المتوسط الشهري"],[["كهرباء وماء وخدمات أساسية (85 م²)","354 ريال"],["إنترنت (غير محدود)","246 ريال"],["باقة جوال (10 جيجا+)","115 ريال"],["**الإجمالي**","**715 ريال**"]]],
-  ["h3","الملابس"],
-  ["table",["الصنف","السعر التقديري (ريال)"],[["تيشيرت","30–100"],["قميص رسمي","60–180"],["بنطال","70–200"],["جاكيت","120–350"],["معطف شتوي","180–500"],["ملابس رياضية","80–250"],["بلوزة نسائية","70–160"],["حقيبة يد","100–300"],["صندل","40–150"],["حذاء","100–300"],["جوارب (عبوة)","15–50"]]],
-  ["table",["الملابس التقليدية","متوسط السعر (ريال)"],[["ثوب صيفي رجالي","95–100"],["شماغ","150–200"],["عقال","28–35"],["فانيلة رجالية","14"],["سروال رجالي","18"],["عباءة","100–400"],["فستان نسائي تقليدي","150–400"]]],
-  ["h3","الترفيه"],
-  ["cards",[
-    ["السينما","متوفرة في المدن الكبرى مثل الرياض وجدة والدمام. التذكرة العادية بين 40 و80 ريالاً تقريباً."],
-    ["المراكز التجارية","للتسوق والأكل ولقاء الأصدقاء. كثير منها يضم مطاعم وسينما ومقاهي وبولينغ ومراكز عائلية."],
-    ["المطاعم والمقاهي","الوجبة البسيطة بين 15 و50 ريالاً تقريباً، والوجبة لشخصين في مطعم متوسط أغلى بكثير."],
-    ["الحدائق والأنشطة الخارجية","الحدائق والشواطئ ورحلات البر والمشي والتخييم منخفضة التكلفة، مع تكلفة إضافية للنقل أو المعدات أو الجولات."],
-    ["مدن الألعاب","مدن ملاهٍ وألعاب مائية ومراكز لعب داخلية وبولينغ، والأسعار حسب المكان والتذكرة."],
-    ["الثقافة والمهرجانات","متاحف ومواقع تراثية ومعارض وأسواق شعبية وحفلات ومهرجانات موسمية، بعضها مجاني."],
-    ["الرياضة واللياقة","نوادٍ رياضية ومسابح وفعاليات، والتكلفة حسب الاشتراك والمرافق."]
-  ]],
-  ["src",[["Wise: تكلفة المعيشة في السعودية","https://wise.com/gb/cost-of-living/saudi-arabia"]]]
-]},
-
-{ id:"budget", group:"money", title:"حاسبة المصاريف", icon:"calc",
-  intro:"أدخل مدينتك وسكنك وعدد أفراد أسرتك لتقدير مصاريفك الشهرية، وأضف راتبك لترى ما يتبقى.",
-  blocks:[
-  ["calc",{
-    city:"المدينة", home:"السكن", adults:"البالغون", children:"الأطفال",
-    eat:"الأكل خارج المنزل", eatOpts:["نادراً","أحياناً","كثيراً"],
-    transport:"التنقل", tOpts:["المواصلات العامة","سيارة خاصة"], km:"الكيلومترات شهرياً",
-    levy:"أدفع رسوم المرافقين (وظيفة في القطاع الخاص)", salary:"الراتب الشهري بالريال (اختياري)", salaryPh:"مثلاً 12000",
-    total:"المصاريف الشهرية التقديرية", left:"المتبقي بعد المصاريف", short:"العجز الشهري", perYear:"سنوياً",
-    lines:{rent:"الإيجار",food:"البقالة",dining:"الأكل خارج المنزل",utils:"الخدمات والجوال",transport:"المواصلات",levy:"رسوم المرافقين"},
-    note:"تقدير مبني على المتوسطات في هذا الدليل ومعدّل حسب مؤشر تكلفة كل مدينة. تكلفة السيارة تشمل البنزين فقط (نحو 8 لترات لكل 100 كم بسعر 2.25 ريال للتر). لا تشمل الرسوم المدرسية. تكلفة مكة المكرمة تقديرية: أقل من الرياض بنحو 37% حسب livingcost.org، لعدم توفر رقم لها في Wise.",
-    homes:[["غرفة نوم، وسط المدينة",2207],["غرفة نوم، خارج الوسط",1579],["3 غرف، وسط المدينة",3502],["3 غرف، خارج الوسط",2399]],
-    cities:[["الرياض",7308],["بريدة",5629],["الخبر",5525],["جدة",5486],["الدمام",4936],["المدينة المنورة",4801],["مكة المكرمة",4628],["الجبيل",4395]]
-  }]
-]},
-
-{ id:"health", group:"before", title:"الرعاية الصحية", icon:"heart",
-  intro:"تحقق من التطعيمات والأدوية والفحوص قبل السفر، واعتمد على المستشفيات الخاصة بعد الوصول.",
-  blocks:[
-  ["h3","التطعيمات الإلزامية (إن انطبقت عليك)"],
-  ["p","احمل شهادة تطعيم دولية رسمية إذا كنت من هذه الفئات:"],
-  ["ul",[
-    "**الحمى الصفراء:** لمن تجاوز 9 أشهر والقادم من دولة فيها خطر انتقال الحمى الصفراء، قبل الوصول بـ10 أيام على الأقل.",
-    "**شلل الأطفال:** للقادمين من دول ينتشر فيها الفيروس (مثل أفغانستان وباكستان ونيجيريا ودول أخرى في أفريقيا وآسيا)، مع إثبات التطعيم قبل الوصول بـ4 أسابيع على الأقل.",
-    "**الحمى الشوكية (ACWY):** إلزامية لتأشيرة الحج أو العمرة، وللعمالة الموسمية في مناطق الحج، أو إذا اشترطتها تأشيرة العمل. قبل الوصول بـ10 أيام على الأقل.",
-    "**أطفال المدارس:** تطلب المدارس سجل تطعيمات محدّثاً (MMR، DTaP، شلل الأطفال، التهاب الكبد ب، جدري الماء) قبل التسجيل."
-  ]],
-  ["h3","تطعيمات يُنصح بها للمقيمين"],
-  ["ul",[
-    "**الأساسية:** الحصبة والنكاف والحصبة الألمانية، والكزاز والدفتيريا والسعال الديكي، وجدري الماء، والإنفلونزا الموسمية، وكوفيد-19.",
-    "**التهاب الكبد أ وب:** للمقيمين لفترة طويلة العاملين في المنشآت الصحية.",
-    "**التيفوئيد:** للإقامة الطويلة أو السفر إلى البلدات الصغيرة والأرياف.",
-    "**داء الكلب:** إذا كنت تتعامل مع الحيوانات أو تكثر من الأنشطة الخارجية."
-  ]],
-  ["h3","الفحص الطبي للإقامة"],
-  ["p","تتطلب تأشيرة العمل أو الإقامة فحصاً طبياً إلزامياً في عيادات معتمدة من GAMCA/وافد قبل السفر، ويُعاد بعد الوصول. يكشف الأمراض المعدية مثل الإيدز والتهاب الكبد ب وج والسل."],
-  ["h3","إدخال الأدوية"],
-  ["ul",[
-    "**الأدوية المراقبة:** للأدوية المخدرة أو المؤثرة نفسياً، قدّم على إذن إلكتروني في نظام الأدوية المراقبة لدى هيئة الغذاء والدواء قبل السفر.",
-    "**الوصفات العادية:** لا تحمل أكثر من كمية 90 يوماً في عبواتها الأصلية، مع وصفة أو تقرير طبي حديث (خلال 6 أشهر) يوضح التشخيص واسم الدواء والجرعة.",
-    "لا تُصرف الوصفات الأجنبية في الصيدليات السعودية، ويلزم أن يعيد طبيب محلي إصدارها."
-  ]],
-  ["h3","المستشفيات والصيدليات والتطبيقات"],
-  ["cards",[
-    ["المستشفيات الخاصة","مستشفيات وزارة الصحة مخصصة غالباً للمواطنين، لذلك يفضّل المقيمون القطاع الخاص: د. سليمان الحبيب، والسعودي الألماني، والمواساة، ودلة. معظم الأطباء يتحدثون الإنجليزية."],
-    ["الصيدليات","النهدي والدواء في كل شارع تقريباً، وكثير منها يعمل 24 ساعة. الأدوية الموصوفة والمضادات الحيوية تتطلب وصفة إلكترونية محلية."],
-    ["تطبيق صحتي","تطبيق وزارة الصحة: محفظتك الصحية وسجل التطعيمات وشهادات الإجازة المرضية."]
-  ]],
-  ["src",[["وزارة الصحة: الاشتراطات الصحية للعمرة (PDF)","https://www.moh.gov.sa/en/HealthAwareness/Pilgrims-Health/Documents/Health-Regulations-Umrah-EN.pdf"]]]
-]},
-
-{ id:"insurance", group:"before", title:"التأمين", icon:"shield",
-  intro:"التأمين الصحي وتأمين المركبات ضد الغير إلزاميان للمقيمين. جميع شركات التأمين مرخصة من هيئة التأمين وتعمل وفق نماذج متوافقة مع الشريعة.",
-  blocks:[
-  ["h3","التأمين الصحي"],
-  ["ul",[
-    "إقامتك مرتبطة به. دون وثيقة معتمدة مرتبطة بهويتك لا يمكن إصدار تأشيرة العمل أو الإقامة أو تجديدها.",
-    "في القطاع الخاص يتحمل صاحب العمل تكلفة وثيقتك ووثائق المرافقين: الزوجة، والأبناء دون 25، والبنات غير المتزوجات وغير العاملات.",
-    "إذا استقدمت سائقاً أو عاملة منزلية، فتأمينهم مسؤوليتك القانونية.",
-    "حتى الوثائق الأساسية يجب أن تغطي التنويم والعيادات والطوارئ والولادة وأساسيات الأسنان والبصريات، بحد سنوي لا يقل عن 500,000 ريال.",
-    "توقّع نسبة تحمّل نحو 20% لزيارات الطبيب، بحد بين 100 و500 ريال حسب الفئة والمستشفى.",
-    "الوثائق تعمل داخل المملكة فقط وتنتهي يوم تركك للعمل."
-  ]],
-  ["note","أشهر الشركات: بوبا العربية، التعاونية، ميدغلف، تكافل الراجحي، ملاذ."],
-  ["h3","تأمين المركبات"],
-  ["ul",[
-    "كل سيارة تحتاج على الأقل تأميناً ضد الغير. لا يمكن تسجيل السيارة أو تجديد الاستمارة أو اجتياز الفحص الدوري دون وثيقة سارية مرتبطة بأبشر والمرور.",
-    "يغطي التأمين ضد الغير الإصابات والوفاة والأضرار التي تسببها للآخرين حتى 10 ملايين ريال للحادث، ولا يغطي سيارتك أو علاجك.",
-    "في الحوادث البسيطة ابقَ في الموقع وبلّغ عبر تطبيق نجم أو على 199033 ليصدر المحقق تقرير المسؤولية اللازم للمطالبة."
-  ]],
-  ["note","أشهر الشركات: تكافل الراجحي، التعاونية، الخليج للتأمين (GIG)، ميدغلف، ولاء."]
-]},
-
-{ id:"weather", group:"life", title:"الطقس والمناخ", icon:"sun",
-  intro:"متوسط درجات الحرارة العظمى والصغرى بالدرجة المئوية لكل فصل. الساحل رطب، والوسط جاف، والجنوب الجبلي أبرد.",
-  blocks:[
-  ["weather",["المدينة","الشتاء","الربيع","الصيف","الخريف"],[
-    ["مكة المكرمة",[33,19],[42,22],[44,29],[43,23]],
-    ["جدة",[31,19],[37,20],[39,26],[37,23]],
-    ["جازان",[32,19],[39,20],[39,27],[38,21]],
-    ["الدمام",[24,10],[41,15],[45,28],[42,17]],
-    ["الخبر",[24,10],[41,15],[45,28],[42,17]],
-    ["الرياض",[24,9],[39,15],[44,28],[40,16]],
-    ["تبوك",[21,4],[35,10],[40,22],[37,11]],
-    ["الطائف",[25,9],[34,13],[36,23],[35,12]],
-    ["أبها",[23,7],[30,11],[32,19],[31,10]],
-    ["الباحة",[21,7],[29,11],[32,20],[31,10]]
-  ]],
-  ["src",[["AccuWeather السعودية","https://www.accuweather.com/en/sa/saudi-arabia-weather"]]]
-]},
-
-{ id:"move", group:"before", title:"خطة الانتقال", icon:"box",
-  intro:"خطة خطوة بخطوة من بلدك حتى الاستقرار في السعودية، مع قائمة يمكنك تحديدها.",
-  blocks:[
-  ["phases",[
-    ["قبل الانتقال",["استلم عرض العمل من صاحب العمل السعودي ووافق عليه.","راجع العقد ووقّعه عبر منصة قوى.","جهّز جواز السفر والشهادات وشهادة حسن السيرة.","أجرِ الفحص الطبي عبر وافد.","قدّم على تأشيرة العمل عبر صاحب العمل.","احجز السكن والطيران بعد صدور التأشيرة.","جهّز أغراضك والأساسيات."]],
-    ["أثناء السفر",["سافر عبر مطار الرياض أو جدة أو الدمام الدولي.","أنهِ إجراءات الجوازات في المطار.","أكمل تسجيل البصمة.","تحقق من رقم الحدود المكوّن من 10 أرقام في جوازك.","اشترِ شريحة جوال سعودية.","رتّب المواصلات إلى سكنك."]],
-    ["بعد الوصول",["أجرِ الفحص الطبي عبر نظام إفادة خلال أول أسبوعين.","فعّل التأمين الصحي عبر صاحب العمل.","أكمل إصدار الإقامة عبر صاحب العمل.","فعّل أبشر ونفاذ.","سجّل عنوانك الوطني عبر سبل.","افتح حساباً بنكياً سعودياً.","رتّب مواصلاتك وتعرّف على منطقتك."]]
-  ]],
-  ["checklist","move",[
-    ["قبل المغادرة",["قبول العرض وتوقيع عقد قوى","التحقق من صلاحية الجواز","تجهيز الشهادات وتوثيقها","استخراج شهادة حسن السيرة","إجراء الفحص الطبي في وافد","استلام تأشيرة العمل","حجز تذاكر الطيران","ترتيب السكن","تجهيز الملابس والأغراض","نسخ المستندات المهمة"]],
-    ["أثناء السفر",["حمل الجواز وتأشيرة العمل","الاحتفاظ بنسخ مستندات العمل","إنهاء إجراءات الجوازات","تأكيد رقم الحدود","شراء شريحة جوال","ترتيب المواصلات إلى السكن"]],
-    ["بعد الوصول",["الفحص الطبي في إفادة","تفعيل التأمين الصحي","إصدار الإقامة","تفعيل أبشر ونفاذ","تسجيل العنوان الوطني","فتح حساب بنكي","ترتيب المواصلات المحلية","معرفة أقرب البقالات والمستشفيات والخدمات"]]
-  ]],
-  ["h3","ماذا تحمل معك"],
-  ["ul",["جواز السفر ومستندات التأشيرة","عقد العمل والشهادات","ملابس مناسبة للمناخ الحار","أدوات العناية الشخصية","المتعلقات الشخصية الأساسية","الجوال والشاحن والأجهزة","أرقام التواصل المهمة ونسخ المستندات"]],
-  ["h3","الجدول الزمني المتوقع"],
-  ["table",["المرحلة","التوقيت"],[["تجهيز المستندات","قبل المغادرة"],["إصدار التأشيرة","قبل المغادرة"],["السفر والوصول","بعد صدور التأشيرة"],["الفحص الطبي","أول 14 يوماً"],["إصدار الإقامة","خلال 90 يوماً"],["الاستقرار النهائي","أول 90 يوماً"]]],
-  ["src",[["Saudi Expat Onboarding Checklist 2026","https://legalvisaservices.com/saudi-expat-onboarding-checklist-offer-to-iqama-2026/"]]]
-]},
-
-{ id:"first30", group:"settle", title:"أول 30 يوماً", icon:"calendar",
-  intro:"الشهر الأول للإجراءات النظامية وتأمين الاحتياجات اليومية والتأقلم مع بيتك الجديد.",
-  blocks:[
-  ["phases",[
-    ["الأسبوع 1 · الأيام 1–7: الوصول والإجراءات",["أنهِ إجراءات الجوازات في المطار.","تحقق من رقم الحدود (10 أرقام) واحتفظ به.","اشترِ شريحة من STC أو موبايلي أو زين.","أجرِ الفحص الطبي في مركز معتمد عبر إفادة.","تأكد أن صاحب العمل فعّل التأمين الصحي.","تابع مع الموارد البشرية إجراءات الإقامة."]],
-    ["الأسبوع 2 · الأيام 8–14: الإقامة والهوية",["تابع إصدار الإقامة عبر منصة مقيم.","فعّل أبشر ونفاذ بعد استلام الإقامة.","احتفظ بنسخ رقمية وورقية من المستندات.","تحقق من صحة بياناتك في الأنظمة الرسمية.","تعلّم استخدام الخدمات الحكومية الإلكترونية."]],
-    ["الأسبوع 3 · الأيام 15–21: المال والسكن",["سجّل عنوانك الوطني عبر سبل.","افتح حساباً بنكياً سعودياً.","احصل على رقم الآيبان وأرسله لصاحب العمل لتحويل الراتب.","رتّب سكنك الدائم.","وثّق عقد الإيجار في منصة إيجار.","تعرّف على أقرب البقالات والصيدليات والمستشفيات والمواصلات."]],
-    ["الأسبوع 4 · الأيام 22–30: الحياة اليومية",["تعرّف على مدينتك والخدمات القريبة.","افهم خيارات المواصلات المحلية.","نظّم مصاريفك وضع ميزانية شهرية.","تعرّف على العادات المحلية وثقافة العمل.","أكمل أي إجراءات متبقية للإقامة أو العمل.","ابنِ روتيناً يومياً."]]
-  ]]
-]},
-
-{ id:"schedule", group:"life", title:"الأسبوع وساعات العمل", icon:"clock",
-  intro:"أيام العمل من الأحد إلى الخميس، وعطلة نهاية الأسبوع الجمعة والسبت لإتاحة صلاة الجمعة.",
-  blocks:[
-  ["table",["المكان","الساعات المعتادة"],[
-    ["المحلات والمراكز التجارية","من نحو 9:30–10:00 صباحاً حتى 11:00 مساءً أو منتصف الليل، وأحياناً 1:00 صباحاً ليلتي الخميس والجمعة"],
-    ["صباح الجمعة","تغلق معظم المحلات والمراكز وبعض المطاعم لصلاة الجمعة وتفتح بعد 1:30 ظهراً تقريباً"],
-    ["المقاهي","من 6:00–7:00 صباحاً للموظفين"],
-    ["المطاعم","من نحو 12:00–1:00 ظهراً حتى منتصف الليل أو 1:00 صباحاً، وكثير من مطاعم الوجبات السريعة تعمل 24 ساعة"],
-    ["البنوك والجهات الحكومية","من الأحد إلى الخميس، 9:30 صباحاً–4:30 عصراً، وبعض فروع المراكز التجارية تفتح مساءً"],
-    ["السوبرماركت (التميمي، الدانوب، بنده، كارفور، لولو)","من نحو 7:00–8:00 صباحاً حتى 1:00–2:00 بعد منتصف الليل، وكثير من الفروع الكبرى تعمل 24 ساعة"],
-    ["البقالات","من 6:00–7:00 صباحاً حتى منتصف الليل أو 1:00، وقد تغلق وقت الظهيرة الحار"]
-  ]]
-]},
-
-{ id:"transport", group:"settle", title:"المواصلات", icon:"bus",
-  intro:"المدن مصممة للسيارات، لكن المترو والقطارات وتطبيقات التوصيل تسهّل التنقل دونها.",
-  blocks:[
-  ["table",["البند","متوسط السعر (ريال)"],[["تذكرة مواصلات عامة لاتجاه واحد","3.82"],["اشتراك مواصلات شهري","134.81"],["البنزين (لتر)","2.25"],["فتح عداد التاكسي","9.60"],["التاكسي لكل كيلومتر","9.60"]]],
-  ["cards",[
-    ["المترو","مترو الرياض فيه ستة خطوط و85 محطة، ويربط المطار ومناطق الأعمال والأحياء الرئيسية."],
-    ["الحافلات","سابتكو تربط المدن والمناطق، وفي المدن الكبرى شبكات حافلات محلية."],
-    ["القطارات","قطار الحرمين السريع (مكة، جدة، المدينة)، وقطار الشرق (الرياض–الدمام)، وقطار الشمال (الرياض إلى الشمال)."],
-    ["التاكسي والتطبيقات","التاكسي وتطبيقات التوصيل منتشرة ومريحة داخل المدن."],
-    ["السيارات والتأجير","السيارة الخاصة الخيار الأكثر شيوعاً، وتأجير السيارات متاح في المطارات والمدن الكبرى."]
-  ]],
-  ["table",["التطبيق","الاستخدام"],[["Uber","توصيل"],["Careem","توصيل"],["Bolt","توصيل"],["Jeeny","توصيل"],["درب","النقل العام في الرياض وتخطيط الرحلات"],["قطار الحرمين","حجز قطار الحرمين"]]],
-  ["table",["المسار","الخيارات"],[["الرياض – جدة","الطيران والطرق البرية"],["الرياض – الدمام","القطار والطيران والطرق البرية"],["مكة – جدة","القطار السريع والحافلات والسيارات"],["مكة – المدينة","القطار السريع والحافلات والسيارات"],["الرياض – المناطق الشمالية","القطار والطيران والطرق البرية"]]],
-  ["h3","المطارات الدولية الرئيسية"],
-  ["ul",["مطار الملك خالد الدولي، الرياض","مطار الملك عبدالعزيز الدولي، جدة","مطار الملك فهد الدولي، الدمام","مطار الأمير محمد بن عبدالعزيز الدولي، المدينة المنورة","مطار أبها الدولي، أبها"]],
-  ["src",[["روح السعودية: التنقل","https://www.visitsaudi.com/en"]]]
-]},
-
-{ id:"stories", group:"culture", title:"قصص المقيمين", icon:"chat",
-  intro:"تعلّم ممن يعيشون هنا بالفعل.",
-  blocks:[
-  ["p","موقع Expat Arrivals ينشر مقابلات مع مقيمين قدامى في السعودية. اقرأ عن حياتهم اليومية ودوّن نصائحهم."],
-  ["src",[["Expat Arrivals: السعودية","https://www.expatarrivals.com/middle-east/saudi-arabia"]]]
-]},
-
-{ id:"services", group:"settle", title:"خدمات الانتقال", icon:"handshake",
-  intro:"جهات وشركات تساعدك عند وصولك.",
-  blocks:[
-  ["cards",[
-    ["EER Middle East","انتقال الشركات والعائلات: التعريف بالأحياء، والبحث عن سكن ومدارس، وتوصيل الخدمات، وفتح الحسابات، وتحويل رخصة القيادة، ونقل الحيوانات الأليفة."],
-    ["HelpXpat Relocations","في الرياض وجدة والدمام والخبر والمدينة: دعم الإقامة والتأشيرات، وتوثيق الشهادات، والبحث عن سكن، والتدريب الثقافي."],
-    ["6thMove Relocations","نقل الموظفين في الخليج مع الاستقبال في المطار والتفاوض على الإيجار والقبول المدرسي والتعريف بالمدينة."],
-    ["Expatia","اشتراك شهري يبدأ من 150 ريالاً لمهام الاستقرار والبحث عن سكن والمدارس وفعاليات المقيمين."],
-    ["Delight International Movers","شحن الأثاث دولياً مع قوائم الاستقرار وتوصيل الإنترنت والخدمات والتسجيلات المحلية."]
-  ]]
-]},
-
-{ id:"communities", group:"culture", title:"المجتمعات", icon:"users",
-  intro:"يبلغ عدد سكان السعودية نحو 35 مليوناً، 40% منهم مقيمون. ستجد مجتمعاً يناسبك تقريباً أياً كنت.",
-  blocks:[
-  ["h3","المجتمعات الدينية"],
-  ["ul",[
-    "**المجتمعات المسلمة:** مجتمعات سنية وشيعية تلتقي في المساجد والمراكز الإسلامية والبيوت والمقاهي والحدائق والجامعات، مع مجتمع كبير على الإنترنت.",
-    "**المجتمعات المسيحية:** أكثر من مليوني مقيم مسيحي، معظمهم من الفلبين والهند والشرق الأوسط وأوروبا وأمريكا الشمالية. الكنائس العامة غير مسموحة، فتلتقي المجموعات في البيوت والمجمعات والحي الدبلوماسي."
-  ]],
-  ["h3","المجتمع العربي"],
-  ["p","يجمع المقيمين العرب من مصر وسوريا واليمن والأردن وفلسطين والسودان ولبنان والجزائر وغيرها لغة مشتركة وحياة اجتماعية عائلية: تجمعات نهاية الأسبوع، واستئجار الاستراحات، والمقاهي الليلية، والمطاعم. تسير الحياة اليومية مع أوقات الصلاة وليالي رمضان والأعياد، وتبقى عزائم رمضان من أجمل مناسبات العام."],
-  ["h3","مجموعات يمكنك الانضمام إليها"],
-  ["cards",[
-    ["النساء والمجموعات الدولية","جمعية الرياض الدولية للنساء (RIWA) وجمعية جدة الدولية للنساء."],
-    ["الجري والدراجات","Riyadh Road Runners، ومجتمع الجري في جدة، وRiyadh Wheelers، وDesert Trail Runners."],
-    ["الرياضات الجماعية","دوريات الاتحاد السعودي للكريكيت، ونادي الرياض للرغبي، ورغبي جدة، وRiyadh GAA، وArabian Knights لكرة القدم."],
-    ["Hash House Harriers","مجموعات جري ومشي اجتماعية في الرياض وجدة والظهران."],
-    ["البر والغوص والجولف","غواصو البحر الأحمر، ونوادي الغوص في جدة، ومجموعات الطعوس، ونادي ديراب للجولف، ونادي الرياض للجولف، وRolling Hills في الظهران."],
-    ["المجمعات السكنية","أريزونا جولف، ومدينة المملكة، والنخلة، وواحة الحمراء (الرياض)، وسييرا فيليج، والبساتين (جدة)، ومخيم أرامكو (الظهران) لها نواديها وفرقها الخاصة."],
-    ["الفنون والخطابة والتقنية","توستماسترز (بالعربية والإنجليزية)، ومسرح الرياض، وInterNations (الرياض، جدة، الخبر)، ومجتمعات مطوري Google، ولقاءات الشركات الناشئة عبر منشآت وThe Garage."]
-  ]]
-]},
-
-{ id:"schooling", group:"settle", title:"المدارس والتعليم", icon:"book",
-  intro:"يمتد النظام السعودي من رياض الأطفال الاختيارية حتى الجامعة، بمدارس حكومية وأهلية.",
-  blocks:[
-  ["table",["المرحلة","المدة","التفاصيل"],[
-    ["رياض الأطفال","اختيارية","من 3 إلى 5 سنوات، للتهيئة للمدرسة."],
-    ["الابتدائية","6 سنوات","من عمر 6 تقريباً، الصفوف 1–6، المواد والمهارات الأساسية."],
-    ["المتوسطة","3 سنوات","الصفوف 7–9."],
-    ["الثانوية","3 سنوات","الصفوف 10–12، مسارات عامة أو تخصصية."],
-    ["التعليم العالي","الجامعة","البكالوريوس والماجستير والدكتوراه."]
-  ]],
-  ["table",["الدرجة","المدة المعتادة"],[["الدبلوم","1–2 سنة"],["البكالوريوس","4 سنوات"],["الهندسة","غالباً 5 سنوات"],["الطب","غالباً 6 سنوات أو أكثر"],["الماجستير","1–2 سنة"],["الدكتوراه","3 سنوات أو أكثر"]]],
-  ["table",["المدارس الحكومية","المدارس الأهلية"],[["ممولة من الحكومة","ممولة من القطاع الخاص"],["مجانية","برسوم دراسية"],["المنهج الوطني","منهج وطني أو دولي"],["التدريس بالعربية","الإنجليزية أو لغات أخرى حسب المنهج"]]],
-  ["p","**التعليم المهني والتقني** يشمل الهندسة والصناعة، والزراعة، والأعمال والتجارة، والتصنيع، والمهارات الفنية، وتقنية المعلومات."],
-  ["p","**مواد المنهج الوطني:** اللغة العربية، والدراسات الإسلامية، والرياضيات، والعلوم، واللغة الإنجليزية، والدراسات الاجتماعية، والمهارات الرقمية، والتربية البدنية."],
-  ["src",[["Scholaro: نظام التعليم السعودي","https://www.scholaro.com/db/Countries/Saudi-Arabia/Education-System"]]]
-]},
-
-{ id:"banking", group:"money", title:"البنوك", icon:"bank",
-  intro:"تحتاج إقامة وعنواناً وطنياً لفتح حساب. البنوك السعودية رقمية بدرجة كبيرة.",
-  blocks:[
-  ["cards",[
-    ["البنك الأهلي السعودي (SNB)","أكبر بنك في المملكة. خدمات أفراد وشركات واستثمار، مع تمويل رقمي وخدمات جوال قوية."],
-    ["مصرف الراجحي","من أكبر البنوك الإسلامية في العالم. خدمات متوافقة مع الشريعة وخدمات رقمية متقدمة."],
-    ["البنك السعودي الأول (SAB)","خدمات أفراد وشركات مع استثمار في الذكاء الاصطناعي والخدمات الرقمية."],
-    ["بنك الرياض","خدمات أفراد وشركات واستثمار مع تركيز على الابتكار الرقمي."],
-    ["مصرف الإنماء","بنك إسلامي للأفراد والشركات مع خدمات رقمية."],
-    ["البنك السعودي الفرنسي (BSF)","خدمات أفراد وشركات مع تطبيقات وخدمات إلكترونية حديثة."],
-    ["البنك العربي الوطني (ANB)","خدمات أفراد وأعمال وخزينة."],
-    ["بنك البلاد","بنك إسلامي للأفراد والمنشآت الصغيرة والشركات."],
-    ["بنك الخليج الدولي (GIB)","خدمات الشركات والجملة، مع علامته الرقمية meem."],
-    ["البنك السعودي للاستثمار (SAIB)","خدمات الشركات والأفراد والاستثمار."]
-  ]],
-  ["table",["المستند","الغرض"],[["إقامة سارية","هوية رسمية"],["جواز السفر","التحقق من الهوية والجنسية"],["العنوان الوطني","إثبات العنوان"],["رقم الجوال","التحقق والتواصل"],["بيانات العمل","المهنة والدخل"],["بيانات الراتب","مصدر الدخل"],["نموذج فتح الحساب","التسجيل"]]],
-  ["table",["فئة العميل","الهوية المطلوبة"],[["المواطنون","الهوية الوطنية"],["مواطنو الخليج","الهوية الخليجية والعنوان"],["الموظفون المقيمون","إقامة سارية والعنوان"],["التابعون","إقامة تابع سارية ومتطلبات البنك"],["الشركات","السجل التجاري والتراخيص ومستندات المفوّض"]]],
-  ["p","**الخدمات:** حسابات جارية وادخار، وتحويل الرواتب، وبطاقات مدى والائتمان، وتحويلات محلية ودولية، وخدمات إلكترونية، وتمويل، وصرف عملات، وسداد الفواتير والخدمات الحكومية."],
-  ["src",[["Synapse Analytics: أكبر 10 بنوك سعودية","https://synapse-analytics.io/blog/top-10-established-banks-modernizing-saudi-arabias-banking-sector"]]]
-]},
-
-{ id:"emergency", group:"life", title:"أرقام الطوارئ", icon:"phone",
-  intro:"احفظها قبل أن تحتاجها. الرقم 112 يعمل حتى دون شريحة.",
-  blocks:[
-  ["phones",[
-    ["الطوارئ الموحد","911","الشرطة والإسعاف والدفاع المدني في الرياض ومكة والمدينة والشرقية"],
-    ["الطوارئ على مستوى المملكة","112","في كل المناطق، ويعمل دون شريحة أو شبكة"],
-    ["الشرطة","999","الجرائم والتهديدات المباشرة"],
-    ["الإسعاف (الهلال الأحمر)","997","الحالات الطبية الطارئة"],
-    ["الدفاع المدني","998","الحرائق وتسرب الغاز والسيول والإنقاذ"],
-    ["الإسعاف الجوي","123","الإخلاء الطبي من المناطق النائية أو الحالات الحرجة"],
-    ["حرس الحدود","994","الإنقاذ البحري وحوادث الحدود"]
-  ]],
-  ["h3","الطرق والمرور"],
-  ["phones",[
-    ["المرور","993","حوادث فيها إصابات أو مركبات غير مؤمنة"],
-    ["نجم (الحوادث المؤمنة)","920000560","الحوادث البسيطة دون إصابات"],
-    ["أمن الطرق","996","الأعطال والحوادث خارج المدن"],
-    ["وزارة النقل","938","مخاطر الطرق وأضرارها"]
-  ]],
-  ["h3","الصحة والخدمات والبلاغات"],
-  ["phones",[
-    ["وزارة الصحة","937","استشارات طبية على مدار الساعة واستفسارات المستشفيات"],
-    ["طوارئ الكهرباء","933","انقطاع الكهرباء والمخاطر الكهربائية"],
-    ["بلدي","940","تسرب المياه والنظافة والمخاطر العامة"],
-    ["الكوارث الطبيعية","966","الأحوال الجوية الشديدة والكوارث"],
-    ["مكافحة المخدرات","995","الإبلاغ عن جرائم المخدرات"],
-    ["رئاسة الاستخبارات العامة","985","تهديدات الأمن الوطني"],
-    ["البلاغات التجارية","1900","الغش التجاري وشكاوى المستهلك"],
-    ["نزاهة","19991","الإبلاغ عن الفساد"]
-  ]],
-  ["src",[["المنصة الوطنية (GOV.SA)","https://my.gov.sa/en"]]]
-]},
-
-{ id:"apps", group:"settle", title:"تطبيقات أساسية", icon:"apps",
-  intro:"معظم الخدمات الحكومية واليومية في السعودية تتم عبر التطبيقات. ثبّت هذه مبكراً.",
-  blocks:[
-  ["table",["التطبيق","الاستخدام"],[
-    ["نفاذ","الهوية الرقمية الوطنية للدخول إلى البنوك والمنصات الحكومية"],
-    ["أبشر","وزارة الداخلية: الإقامة والتأشيرات ورخصة القيادة"],
-    ["توكلنا","محفظة رقمية للهويات ورخصة القيادة الرسمية"],
-    ["صحتي","وزارة الصحة: المواعيد ونتائج التحاليل والوصفات"],
-    ["قوى","مراجعة عقد العمل وتوقيعه"],
-    ["إيجار","اعتماد عقد الإيجار الرسمي"],
-    ["سبل (البريد السعودي)","تسجيل العنوان الوطني"]
-  ],"الحكومة والهوية"],
-  ["table",["التطبيق","الاستخدام"],[
-    ["STC Pay / urpay / barq","تحويلات فورية وتقسيم الفواتير والتحويل للخارج"],
-    ["تطبيق بنكك","الحساب وسداد الفواتير عبر سداد"],
-    ["Apple Pay / مدى Pay","الدفع اللاتلامسي في كل مكان تقريباً"]
-  ],"البنوك والدفع"],
-  ["table",["التطبيق","الاستخدام"],[
-    ["Uber و Careem","التوصيل في المدن الكبرى"],
-    ["Waze و Google Maps","القيادة والزحام وتنبيهات ساهر"],
-    ["مترو الرياض / درب","المترو والحافلات في الرياض"]
-  ],"المواصلات"],
-  ["table",["التطبيق","الاستخدام"],[
-    ["هنقرستيشن وجاهز","توصيل الطعام من المطاعم"],
-    ["نينجا ونعناع","البقالة خلال أقل من 30 دقيقة"],
-    ["نون وأمازون السعودية","التسوق الإلكتروني والتوصيل في اليوم التالي"],
-    ["حراج","بيع وشراء الأثاث والسيارات المستعملة"]
-  ],"الطعام والتسوق"]
-]},
-
-{ id:"telecom", group:"settle", title:"شرائح الجوال والإنترنت", icon:"wifi",
-  intro:"اشترِ شريحة زائر في المطار، ثم انتقل إلى شريحة دائمة بعد صدور الإقامة.",
-  blocks:[
-  ["cards",[
-    ["stc","أكبر مشغل، بأسرع شبكة 5G وأفضل تغطية في الطرق والقرى."],
-    ["موبايلي","تغطية قوية في المدن وأسعار موثوقة."],
-    ["زين السعودية","باقات بيانات اقتصادية وأجهزة راوتر 5G منزلية سهلة."],
-    ["المشغلون الاقتصاديون","فيرجن موبايل وفرندي ولبارا وسلام: باقات مسبقة الدفع أرخص ومكالمات دولية منخفضة."]
-  ]],
-  ["ul",[
-    "**في المطار:** اشترِ شريحة زائر بجوازك ورقم الحدود، وحدّثها بعد صدور الإقامة وإلا ستتوقف.",
-    "**بعد الإقامة:** سجّل الشرائح الدائمة والشرائح الإلكترونية بالإقامة ونفاذ والبصمة.",
-    "**الحد المسموح:** شريحتان مسبقتا الدفع لكل مشغل للمقيم. راجع الأرقام المسجلة باسمك في بوابة متصل التابعة لهيئة الاتصالات.",
-    "**قبل المغادرة النهائية:** ألغِ كل اشتراكات الفوترة والإنترنت المنزلي لتجنب فواتير متأخرة.",
-    "**الإنترنت المنزلي:** الألياف (stc، موبايلي، سلام) إذا كان في المبنى صندوق ألياف، أو راوتر 5G (زين، stc، موبايلي) للتركيب الفوري.",
-    "**مكالمات الإنترنت:** مكالمات واتساب وفيس تايم محجوبة، فاستخدم Zoom أو Teams أو بوتيم أو IMO."
-  ]]
-]},
-
-{ id:"holidays", group:"life", title:"الإجازات الوطنية والدينية", icon:"star",
-  intro:"الإجازات الرسمية المعتمدة من وزارة الموارد البشرية والتنمية الاجتماعية.",
-  blocks:[
-  ["table",["المناسبة","النوع","التاريخ","ملاحظات"],[
-    ["يوم التأسيس","وطنية","22 فبراير","يوم واحد. ذكرى تأسيس الدولة السعودية الأولى عام 1727."],
-    ["عيد الفطر","دينية","1–4 شوال","4 أيام بعد رمضان حسب رؤية الهلال. متوقع 9–12 مارس 2027."],
-    ["يوم عرفة وعيد الأضحى","دينية","9–12 ذو الحجة","4 أيام خلال الحج. متوقع 15–18 مايو 2027."],
-    ["اليوم الوطني","وطنية","23 سبتمبر","يوم واحد. ذكرى توحيد المملكة عام 1932."]
-  ]]
-]},
-
-{ id:"norms", group:"life", title:"الأنظمة العامة والآداب", icon:"scale",
-  intro:"معرفة الأنظمة تحميك من المخالفات وتساعدك على الاندماج.",
-  blocks:[
-  ["h3","أوقات الصلاة وساعات العمل"],
-  ["ul",["بعض المحلات الصغيرة والصيدليات ونقاط الخدمة تتوقف من 5 إلى 20 دقيقة وقت الصلاة.","يوم الجمعة تغلق معظم الأنشطة نحو ساعة ونصف إلى ساعتين وقت الظهيرة (نحو 11:30 صباحاً–1:30 ظهراً) لصلاة الجمعة."]],
-  ["h3","اللباس"],
-  ["ul",[
-    "**العباءة والحجاب:** غير إلزاميين للأجنبيات في الأماكن العامة، إلا في المساجد وبعض الجهات الحكومية والمحاكم. كثيرات يحملن عباءة خفيفة للأحياء المحافظة والأسواق الشعبية.",
-    "**الاحتشام:** على الرجال والنساء تجنب الملابس الشفافة وبلا أكمام والقصيرة فوق الركبة في المراكز التجارية والشوارع والجهات الحكومية.",
-    "**العبارات المسيئة:** الملابس التي تحمل ألفاظاً أو رموزاً مسيئة أو إشارات للمخدرات أو الكحول ممنوعة بموجب لائحة الذوق العام وعليها غرامات.",
-    "**ملابس السباحة:** العادية مقبولة في الشواطئ الخاصة والمنتجعات والمجمعات، والشواطئ العامة تتطلب لباس سباحة محتشماً."
-  ]],
-  ["h3","السلوك العام"],
-  ["ul",[
-    "**المودة العلنية:** إمساك الأيدي للمتزوجين مقبول في الأماكن الحديثة، أما التقبيل والعناق علناً فممنوع وعليه غرامة.",
-    "**التصوير:** لا تصوّر الأشخاص، خصوصاً النساء والعائلات، دون إذن. ولا تصوّر المباني الحكومية والمواقع العسكرية والقصور ونقاط التفتيش.",
-    "**الإزعاج والطوابير:** رفع صوت الموسيقى قرب المنازل أو في السيارة وقت الصلاة، وتجاوز الطابور، عليهما غرامات.",
-    "**الأماكن المختلطة:** المطاعم والمقاهي والمراكز غير مفصولة نظاماً، أما المساجد وبعض قاعات الأفراح والمطاعم القديمة فلها أقسام منفصلة."
-  ]],
-  ["h3","ممنوعات صارمة"],
-  ["ul",[
-    "**الكحول ولحم الخنزير:** ممنوعان في كل المملكة. لا تحملهما أو أي طعام يحتويهما في حقائبك.",
-    "**المخدرات وبعض الأدوية:** عقوبات المخدرات شديدة قد تصل إلى الإعدام. احمل وصفة لأدويتك، فبعض المسكنات وأدوية النوم وأدوية فرط الحركة والقلق مراقبة.",
-    "**الألفاظ والإشارات:** السب والإشارات البذيئة وإهانة الدين أو المسؤولين، وجهاً لوجه أو عبر الإنترنت، قد تؤدي إلى غرامة أو توقيف أو ترحيل."
-  ]],
-  ["h3","آداب يومية"],
-  ["ul",[
-    "**اليد اليمنى:** استخدمها للأكل والمصافحة وتسليم النقود وأخذ القهوة أو الشاي.",
-    "**التحية:** انتظر أن تمد المرأة السعودية يدها أولاً، فكثيرات يفضلن وضع اليد على الصدر مع إيماءة.",
-    "**القهوة والتمر:** اقبل فنجاناً واحداً على الأقل من القهوة العربية، وهزّ الفنجان الفارغ برفق عندما تكتفي."
-  ]]
-]},
-
-{ id:"culture", group:"culture", title:"الثقافة والتاريخ والتقاليد", icon:"palm",
-  intro:"الرموز الوطنية واللباس والطعام، وحقائق ممتعة تحكيها لأهلك.",
-  blocks:[
-  ["h3","الرموز الوطنية"],
-  ["cards",[
-    ["النشيد الوطني","عاش المليك، كلمات إبراهيم خفاجي وألحان طارق عبدالحكيم."],
-    ["الحيوانات","الجمل العربي، وأحياناً المها العربي والخيل العربية. والطائر الوطني الصقر."],
-    ["الشجرة والزهرة","النخلة، والعرفج وهو شجيرة صحراوية صفراء."]
-  ]],
-  ["h3","اللباس التقليدي"],
-  ["ul",[
-    "**الثوب:** رداء طويل للرجال، أبيض قطني صيفاً وصوفي داكن شتاءً.",
-    "**الغترة والشماغ:** غطاء رأس أبيض أو أحمر مربّع يثبته العقال الأسود.",
-    "**البشت:** عباءة مطرزة بالذهب تُلبس فوق الثوب في الأعراس والأعياد والمناسبات الرسمية.",
-    "**العباءة والطرحة:** عباءة فضفاضة مع غطاء رأس للنساء، وتأتي اليوم بألوان وقصات متنوعة.",
-    "**الأزياء المناطقية:** فساتين مطرزة مثل ثوب النشل (نجد والشرقية) وأزياء عسير الملونة، تُلبس في الأعراس والمهرجانات مثل يوم التأسيس."
-  ]],
-  ["h3","الأطباق التقليدية"],
-  ["cards",[
-    ["الكبسة","أرز بسمتي متبّل مع لحم أو دجاج أو سمك أو لحم إبل. أشهر طبق سعودي."],
-    ["الجريش","الطبق الوطني الرسمي حسب هيئة فنون الطهي: قمح مجروش مطبوخ ببطء مع المرق واللبن واللحم المتبّل."],
-    ["أطباق المناطق","السليق (الحجاز)، والحنيذ (عسير)، والمرقوق (نجد)، والكليجا بالتمر والهيل (القصيم)."]
-  ]],
-  ["h3","حقائق ممتعة"],
-  ["ul",["الربع الخالي أكبر صحراء رملية متصلة في العالم.","يتساقط الثلج في منطقة تبوك شمال المملكة.","للإبل جوازات سفر ومسابقات جمال خاصة بها.","يُسمح للصقور بالطيران داخل مقصورة الطائرة.","تُباع آلاف الإبل يومياً في سوق الجنادرية وسوق الإبل بالرياض."]]
-]},
-
-{ id:"places", group:"culture", title:"أماكن تستحق الزيارة", icon:"map",
-  intro:"تاريخ ومدن حديثة وشواطئ وجبال وصحراء. ابدأ من هنا.",
-  blocks:[
-  ["places",[
-    ["العُلا","ULH",["مناظر صحراوية وتاريخ عريق","جبل الفيل ومقابر الحِجر النبطية","مبنى مرايا"]],
-    ["الرياض","RUH",["إطلالة المدينة من برج المملكة","الدرعية وعمارتها التقليدية","بوليفارد سيتي للعروض والتسوق"]],
-    ["جدة","JED",["كورنيش جدة","البلد، جدة التاريخية","الواجهة البحرية على البحر الأحمر"]],
-    ["أبها","AHB",["جبال خضراء وطقس معتدل","قرية رجال ألمع التراثية","طبيعة عسير"]],
-    ["الطائف","TIF",["مزارع الورد الشهيرة","إطلالات جبل الهدا","قصر شبرا التاريخي"]],
-    ["الدمام والخبر","DMM",["الشواطئ وكورنيش الخبر","مركز إثراء الثقافي في الظهران"]]
-  ]],
-  ["table",["أماكن أخرى","ما يميزها"],[["حافة العالم","منحدرات وإطلالات صحراوية واسعة"],["واحة الأحساء","بساتين النخيل والطبيعة الخضراء"],["المدينة المنورة","معالم إسلامية وتاريخية مهمة"],["جزر فرسان","جزر وحياة بحرية جميلة"],["تبوك","جبال وأودية ومعالم تاريخية"]]]
-]},
-
-{ id:"housing", group:"settle", title:"السكن", icon:"home",
-  intro:"يبدأ معظم القادمين الجدد بشقة مفروشة، ثم يختارون سكناً دائماً بعد التعرف على المدينة.",
-  blocks:[
-  ["cards",[
-    ["الشقق","مناسبة للأفراد والأزواج والعائلات الصغيرة، بمساحات وأسعار متنوعة."],
-    ["الفلل الخاصة","للعائلات الكبيرة التي تحتاج مساحة وخصوصية ومساحات خارجية."],
-    ["المجمعات السكنية","مجتمعات مسوّرة فيها مسابح ونوادٍ وحدائق وأمن، وعادة أغلى."],
-    ["الشقق المفروشة","مريحة للقادمين الجدد كسكن مؤقت قبل اختيار السكن الدائم."]
-  ]],
-  ["h3","أحياء مفضلة"],
-  ["ul",["**الرياض:** الملقا والعليا. أحياء حديثة قرب المراكز التجارية والمطاعم ومناطق الأعمال.","**جدة:** الحمراء والروضة. قرب التسوق والمطاعم والبحر الأحمر.","**الخبر:** العقربية والراكة. قرب الخدمات والمحلات."]],
-  ["table",["نوع السكن","التكلفة السنوية التقديرية"],[["شقة بسيطة","20,000–35,000 ريال"],["شقة حديثة","35,000–70,000 ريال"],["شقة عائلية","50,000–100,000 ريال"],["فيلا خاصة","70,000–150,000 ريال"],["مجمع سكني","100,000–250,000+ ريال"]]]
-]}
-]};
-
-</script>
+<script src="content-en.js"></script>
+<script src="content-ar.js"></script>
 <script>
 const ICONS={
  passport:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/>',
@@ -1653,7 +437,7 @@ function block(b,sec){
       const total=c.reduce((n,g)=>n+g[1].length,0);
       return `<div class="check" data-check="${a}" data-total="${total}"><div class="check-head"><b><span class="cnt">0</span> / ${total}</b><span>${esc(U.done)}</span><div class="meter"><div style="width:0"></div></div><button type="button" class="reset">${esc(U.reset)}</button></div><div class="check-cols">${c.map(([h,items],gi)=>`<div class="check-col"><h4>${esc(h)}</h4>${items.map((x,ii)=>`<label><input type="checkbox" id="ck-${a}-${gi}-${ii}" data-key="${gi}-${ii}"><span>${esc(x)}</span></label>`).join("")}</div>`).join("")}</div></div>`;
     }
-    case "phones": return `<div class="phones">${a.map(([n,num,w])=>`<div class="phone${["911","112","997"].includes(num)?" big":""}"><span class="nm">${esc(n)}</span><b${num.length>5?' class="long"':""}>${esc(num)}</b><button type="button" data-copy="${esc(num)}">${esc(U.copy)}</button><span class="wh">${esc(w)}</span></div>`).join("")}</div>`;
+    case "phones": return `<div class="phones">${a.map(([n,num,w])=>`<div class="phone${["911","112","997"].includes(num)?" big":""}"><span class="nm">${esc(n)}</span><b>${esc(num)}</b><button type="button" data-copy="${esc(num)}">${esc(U.copy)}</button><span class="wh">${esc(w)}</span></div>`).join("")}</div>`;
     case "weather": {
       const cls=h=>h>=40?"h3":h>=33?"h2":"h1";
       return `<div class="tbl wx"><table><thead><tr>${a.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${c.map(([city,...s])=>`<tr><td><strong>${esc(city)}</strong></td>${s.map(([hi,lo])=>`<td><span class="t"><span class="hi ${cls(hi)}">${hi}°</span><span class="lo">${lo}°</span></span></td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
@@ -1694,20 +478,20 @@ function render(){
   $("pass-from").textContent=U.passFrom; $("pass-from-city").textContent=U.passFromCity;
   $("pass-to").textContent=U.passTo; $("pass-to-city").textContent=U.passToCity;
   $("pass-meta").innerHTML=U.passRows.map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
-  $("home-label").textContent=U.home;
-  {const mb=$("menu-btn");mb.title=U.menu;mb.setAttribute("aria-label",U.menu);document.querySelector(".side .home-link").title=U.home;}
   $("facts").innerHTML=U.facts.map(([n,l])=>`<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("");
   $("contents-label").textContent=U.contents;
   $("q-label").textContent=U.search; $("q").placeholder=U.searchPh;
   $("foot-text").textContent=U.foot; $("back-top").textContent=U.backTop+" ↑";
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
 
-  $("index-grid").innerHTML=C.groups.map(([g,n])=>`<div class="igroup"><h3>${esc(n)}</h3>${C.sections.filter(s=>s.group===g).map(s=>`<a href="#${s.id}" data-id="${s.id}" title="${esc(s.title)}"><span class="ic">${icon(s.icon)}</span><span>${esc(s.title)}</span></a>`).join("")}</div>`).join("");
-  $("side-nav").innerHTML=C.groups.map(([g,n])=>`<div class="side-group"><h4>${esc(n)}</h4>${C.sections.filter(s=>s.group===g).map(s=>`<a href="#${s.id}" data-id="${s.id}" title="${esc(s.title)}"><span class="si">${icon(s.icon)}</span><span>${esc(s.title)}</span></a>`).join("")}</div>`).join("");
-  $("side-empty").textContent=U.noResults;
+  const first={}; ordered().forEach(s=>{ if(!first[s.group]) first[s.group]=s.id; });
+  $("group-nav").innerHTML=C.groups.map(([g,n])=>`<a href="#${first[g]}">${esc(n)}</a>`).join("");
+  $("index-grid").innerHTML=C.groups.map(([g,n])=>`<div class="igroup"><h3>${esc(n)}</h3>${C.sections.filter(s=>s.group===g).map(s=>`<a href="#${s.id}" data-id="${s.id}"><span class="ic">${icon(s.icon)}</span><span>${esc(s.title)}</span></a>`).join("")}</div>`).join("");
+  $("strip").innerHTML=C.groups.map(([g,n])=>`<span class="g">${esc(n)}</span>${C.sections.filter(s=>s.group===g).map(s=>`<a href="#${s.id}" data-sid="${s.id}">${esc(s.title)}</a>`).join("")}`).join("");
+  $("toc-empty").textContent=U.noResults;
   const gname=Object.fromEntries(C.groups);
-  $("sections").innerHTML=ordered().map(s=>`<section class="sec" id="${s.id}"><div class="sec-head"><span class="ic">${icon(s.icon)}</span><div><span class="eyebrow">${esc(gname[s.group])}</span><h2>${esc(s.title)}</h2></div></div><p class="sec-intro">${md(s.intro)}</p>${s.blocks.map(b=>`<div class="blk">${block(b,s)}</div>`).join("")}${pager(s.id)}</section>`).join("");
-  initChecklists(); doSearch(); calc(); route(true);
+  $("sections").innerHTML=ordered().map(s=>`<section class="sec" id="${s.id}"><div class="sec-head"><span class="ic">${icon(s.icon)}</span><div><span class="eyebrow">${esc(gname[s.group])}</span><h2>${esc(s.title)}</h2></div></div><p class="sec-intro">${md(s.intro)}</p>${s.blocks.map(b=>`<div class="blk">${block(b,s)}</div>`).join("")}</section>`).join("");
+  initChecklists(); doSearch(); observe(); calc();
 }
 
 function initChecklists(){
@@ -1724,43 +508,31 @@ function initChecklists(){
 
 function doSearch(){
   const q=$("q").value.trim().toLowerCase(); let any=false;
-  document.querySelectorAll("#side-nav a").forEach(a=>{
+  document.querySelectorAll("#index-grid a").forEach(a=>{
     const sec=$(a.dataset.id); const hit=!q||sec.textContent.toLowerCase().includes(q);
     a.hidden=!hit; if(hit) any=true;
   });
-  document.querySelectorAll("#side-nav .side-group").forEach(g=>{g.hidden=![...g.querySelectorAll("a")].some(a=>!a.hidden);});
-  $("side-empty").hidden=any;
+  document.querySelectorAll("#index-grid .igroup").forEach(g=>{g.hidden=![...g.querySelectorAll("a")].some(a=>!a.hidden);});
+  $("toc-empty").hidden=any;
 }
 
-function pager(id){
-  const list=ordered(), i=list.findIndex(s=>s.id===id), U=C.ui, prev=list[i-1], next=list[i+1];
-  return `<nav class="pager" aria-label="Pages">${prev?`<a href="#${prev.id}"><span>← ${esc(U.prev)}</span><b>${esc(prev.title)}</b></a>`:""}${next?`<a class="next" href="#${next.id}"><span>${esc(U.next)} →</span><b>${esc(next.title)}</b></a>`:""}</nav>`;
+let io;
+function observe(){
+  if(io) io.disconnect();
+  if(!("IntersectionObserver" in window)) return;
+  io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting) setActive(e.target.id);});},{rootMargin:"-25% 0px -65% 0px"});
+  document.querySelectorAll(".sec").forEach(s=>io.observe(s));
 }
-function openSide(o){$("side").classList.toggle("open",o);$("scrim").hidden=!o;$("menu-btn").setAttribute("aria-expanded",String(o));}
-const NARROW=matchMedia("(max-width:1000px)");
-function setMini(m){document.documentElement.classList.toggle("side-mini",m);try{localStorage.setItem("dest-side",m?"mini":"full")}catch(e){} if(!NARROW.matches)$("menu-btn").setAttribute("aria-expanded",String(!m));}
-try{if(localStorage.getItem("dest-side")==="mini")document.documentElement.classList.add("side-mini")}catch(e){}
-$("menu-btn").addEventListener("click",()=>{if(NARROW.matches)openSide(!$("side").classList.contains("open"));else setMini(!document.documentElement.classList.contains("side-mini"));});
-$("scrim").addEventListener("click",()=>openSide(false));
-document.addEventListener("keydown",e=>{if(e.key==="Escape")openSide(false);});
-let curView=null;
-function route(keep){
-  const id=decodeURIComponent(location.hash.slice(1));
-  const target=id&&document.getElementById(id);
-  const view=target&&target.classList.contains("sec")?id:"home";
-  $("view-home").hidden=view!=="home";
-  document.querySelectorAll(".sec").forEach(s=>s.hidden=s.id!==view);
-  document.querySelectorAll(".side a").forEach(a=>{const on=a.dataset.id===view;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
-  {const sd=$("side"),ac=sd.querySelector("a.on");if(ac){const r=ac.getBoundingClientRect(),s=sd.getBoundingClientRect();if(r.top<s.top+60||r.bottom>s.bottom-20)sd.scrollTop+=r.top-s.top-s.height/2+r.height/2;}}
-  openSide(false);
-  const changed=view!==curView; curView=view;
-  if(keep===true&&!changed) return;
-  if(view==="home"&&target&&id!=="home"&&id!=="top") target.scrollIntoView();
-  else if(changed||keep!==true) window.scrollTo(0,0);
-  const on=document.querySelector(".side a.on"); if(on&&!$("side").classList.contains("open")) on.scrollIntoView({block:"nearest"});
+
+function setActive(id){
+  const strip=$("strip"); let on=null;
+  strip.querySelectorAll("a").forEach(a=>{const m=a.dataset.sid===id;a.classList.toggle("on",m);if(m){on=a;a.setAttribute("aria-current","true");}else a.removeAttribute("aria-current");});
+  if(on){const sr=strip.getBoundingClientRect(),ar=on.getBoundingClientRect();
+    if(ar.left<sr.left+20||ar.right>sr.right-20) strip.scrollBy({left:(ar.left+ar.width/2)-(sr.left+sr.width/2)});}
 }
-window.addEventListener("hashchange",()=>route(false));
-$("back-top").addEventListener("click",()=>window.scrollTo(0,0));
+document.addEventListener("scroll",()=>{if(scrollY<$("sections").offsetTop-200) setActive(null);},{passive:true});
+$("strip-prev").addEventListener("click",()=>$("strip").scrollBy({left:(document.documentElement.dir==="rtl"?1:-1)*300}));
+$("strip-next").addEventListener("click",()=>$("strip").scrollBy({left:(document.documentElement.dir==="rtl"?-1:1)*300}));
 let CALC={city:0,home:0,adults:1,children:0,eat:1,tr:0,km:1500,sal:"",levy:true};
 const CITY_AVG=5440;
 function calc(){
@@ -1814,8 +586,7 @@ function setLang(l){lang=l;C=window.CONTENT[l];store("dest-lang",l);render();syn
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{const y=scrollY;setLang(b.dataset.lang);scrollTo(0,y);}));
 const saved=store("dest-lang");
 setLang(saved==="ar"||saved==="en"?saved:((navigator.language||"").startsWith("ar")?"ar":"en"));
-
+if(location.hash){const t=document.getElementById(location.hash.slice(1)); if(t) t.scrollIntoView();}
 </script>
-
 </body>
 </html>
