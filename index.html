@@ -8,12 +8,13 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='14' fill='%23006c35'/%3E%3Ccircle cx='15' cy='15' r='10' fill='none' stroke='%2317150d' stroke-width='2'/%3E%3Cellipse cx='15' cy='15' rx='4.5' ry='10' fill='none' stroke='%2317150d' stroke-width='2'/%3E%3Cpath d='M5 15h20' stroke='%2317150d' stroke-width='2'/%3E%3C/svg%3E">
 <style>img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Destination</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Destination: your guide to moving to and living in Saudi Arabia. دليلك للانتقال والعيش في السعودية.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=Readex+Pro:wght@300;400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-/* Layout: Saudi-flag green header and hero with a moving-day boarding pass, a sticky section strip under the header, then full-width guide sections. --sun is the brand green, --on-sun the white on it. */
+/* Layout: green header; vertical section sidebar (drawer on phones) beside one page at a time: a home page with the green hero and boarding pass, or a single guide section. --sun is the brand green, --on-sun the white on it. */
 :root{
   --bg:#ffffff; --surface:#f2f7f3; --ink:#0f1d15; --muted:#56685d; --line:#dce8e0;
   --sun:#006c35; --sun-soft:#e1f0e6; --sun-deep:#0a8a47; --on-sun:#ffffff; --card:#ffffff; --deep:#00401f;
@@ -31,7 +32,7 @@
   --sun:#0b7a3e;--sun-soft:#173b27;--sun-deep:#42c27f;--on-sun:#ffffff;--card:#122019;--deep:#06291a;--hot:#ff8a4c;--cold:#5aa9f0;color-scheme:dark}
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:136px}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;margin:0}
 html[lang="ar"] body{font-size:17px}
@@ -63,37 +64,52 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 .theme-btn .sunic{display:none}
 .theme-btn[aria-pressed="true"] .moon{display:none}
 .theme-btn[aria-pressed="true"] .sunic{display:block}
-@media (max-width:980px){.nav .grp{display:none}.theme-btn{margin-inline-start:auto}}
+.theme-btn{margin-inline-start:auto}
 @media (max-width:420px){.logo small{display:none}}
 
-/* Section strip */
-.strip{background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 6px 16px -14px rgba(0,0,0,.35)}
-.strip .wrap{display:flex;align-items:center;gap:12px}
-.strip-scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:9px;flex:1;min-width:0;scroll-behavior:smooth}
-.strip-scroll::-webkit-scrollbar{display:none}
-.strip-scroll .g{flex:none;align-self:center;font-size:.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;padding-inline:10px 2px;border-inline-start:1px solid var(--line)}
-.strip-scroll .g:first-child{border-inline-start:0;padding-inline-start:0}
-html[lang="ar"] .strip-scroll .g{text-transform:none;letter-spacing:0;font-size:.8rem}
-.strip-scroll a{flex:none;text-decoration:none;color:var(--ink);font-size:.9rem;font-weight:500;padding:6px 12px;border-radius:999px;white-space:nowrap}
-.strip-scroll a:hover{background:var(--surface)}
-.strip-scroll a.on{background:var(--sun);color:var(--on-sun)}
-.strip-btn{all:unset;cursor:pointer;flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--ink)}
-.strip-btn:hover{background:var(--surface)}
-.strip-btn:focus-visible{outline:2px solid var(--sun-deep);outline-offset:2px}
-html[dir="rtl"] .strip-btn svg{transform:scaleX(-1)}
-@media (max-width:700px){.strip-btn{display:none}}
-.index .search{max-width:460px;margin-top:14px}
-.index .search input{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
-.index .search input:focus{outline:none;border-color:var(--sun-deep)}
-.index .search label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:6px;font-weight:500}
+/* Sidebar shell */
+.shell{display:grid;grid-template-columns:280px minmax(0,1fr);align-items:start}
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 66px);height:calc(100vh - 66px);overflow-y:auto;background:var(--surface);border-inline-end:1px solid var(--line);padding:18px 14px 28px;display:flex;flex-direction:column;gap:16px;scrollbar-width:thin}
+.side .search input{width:100%;font:inherit;font-size:.92rem;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px}
+.side .search input:focus{outline:none;border-color:var(--sun-deep)}
+.side-group h4{font-family:var(--body);font-size:.74rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin:0 10px 6px}
+html[lang="ar"] .side-group h4{text-transform:none;letter-spacing:0;font-size:.82rem}
+.side a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);padding:8px 10px;border-radius:12px;font-size:.93rem;font-weight:500;line-height:1.3}
+.side a .si{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--bg);color:var(--sun-deep);border:1px solid var(--line)}
+.side a .si svg{width:16px;height:16px}
+.side a:hover{background:var(--bg)}
+.side a.on{background:var(--sun);color:var(--on-sun)}
+.side a.on .si{background:rgba(255,255,255,.16);color:var(--on-sun);border-color:transparent}
+.side a[hidden],.side-group[hidden]{display:none}
+.side .home-link{font-weight:600}
+.menu-btn{all:unset;cursor:pointer;display:none;flex:none;width:38px;height:38px;border-radius:10px;place-items:center;color:var(--on-sun);box-shadow:inset 0 0 0 1.5px var(--on-sun)}
+.menu-btn:focus-visible{outline:3px solid var(--on-sun);outline-offset:2px}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:24}
+@media (max-width:1000px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .menu-btn{display:grid}
+  .side{position:fixed;top:0;bottom:0;inset-inline-start:0;height:auto;width:min(86vw,320px);z-index:25;transform:translateX(-105%);transition:transform .25s;padding-top:calc(18px + env(safe-area-inset-top,0px));box-shadow:0 0 40px rgba(0,0,0,.25)}
+  html[dir="rtl"] .side{transform:translateX(105%)}
+  .side.open,html[dir="rtl"] .side.open{transform:none}
+}
+@media (prefers-reduced-motion:reduce){.side{transition:none}}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.pager a{display:flex;flex-direction:column;gap:4px;text-decoration:none;border:1.5px solid var(--line);border-radius:16px;padding:14px 18px;background:var(--card)}
+.pager a:hover{border-color:var(--sun-deep)}
+.pager a span{font-size:.8rem;color:var(--muted)}
+.pager a b{font-family:var(--display);font-size:1.05rem}
+.pager a.next{text-align:end;grid-column:2}
+@media (max-width:520px){.pager{grid-template-columns:1fr}.pager a.next{grid-column:1}}
 .index-empty{color:var(--muted);margin-top:14px}
 .igroup a[hidden]{display:none}
 
 /* Hero */
-.hero{background:var(--sun);color:var(--on-sun);position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;padding-block:52px 40px;position:relative;z-index:1}
-.hero h1{font-size:clamp(2.3rem,5.4vw,4.6rem);font-weight:800;letter-spacing:-.035em}
-html[lang="ar"] .hero h1{letter-spacing:0;line-height:1.3}
+.hero{background:var(--sun);color:var(--on-sun);position:relative;overflow:hidden;border-radius:26px;margin:20px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding-block:52px 36px;position:relative;z-index:1}
+.hero h1{font-size:clamp(2.2rem,4.6vw,4.2rem);font-weight:800;letter-spacing:-.035em}
+html[lang="ar"] .hero h1{letter-spacing:0;line-height:1.45}
+html[lang="ar"] .hero h1 em{display:inline-block;line-height:1.25;padding:.04em .2em .1em}
+.side-group+.side-group{margin-top:14px}
 .hero h1 em{font-style:normal;background:var(--on-sun);color:var(--sun);padding:0 .16em;border-radius:.16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .hero .lead{font-size:1.12rem;max-width:40ch;margin-top:18px;opacity:.85}
 .hero .eyebrow{color:var(--on-sun);opacity:.7;margin-bottom:16px;display:block}
@@ -109,28 +125,29 @@ html[lang="ar"] .hero h1{letter-spacing:0;line-height:1.3}
 .facts div{padding:16px 4px;display:flex;flex-direction:column}
 .facts b{font-family:var(--display);font-size:1.7rem;font-weight:800;line-height:1.1}
 .facts span{font-size:.85rem;opacity:.75}
-@media (max-width:640px){.facts{grid-template-columns:repeat(2,1fr)}}
-
-.pass{background:#fff;color:#17150d;border-radius:22px;box-shadow:0 30px 60px -30px rgba(23,21,13,.55);transform:rotate(-3deg);max-width:400px;justify-self:center;width:100%}
+.pass{background:#fff;color:#17150d;border-radius:22px;box-shadow:0 30px 60px -30px rgba(0,30,15,.6);transform:rotate(-3deg);max-width:400px;justify-self:center;width:100%}
 html[dir="rtl"] .pass{transform:rotate(3deg)}
 .pass-top{padding:20px 22px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--display);font-weight:800}
-.pass-top span:last-child{font-family:var(--body);font-weight:500;font-size:.8rem;color:#6b6650}
+.pass-top span:last-child{font-family:var(--body);font-weight:500;font-size:.8rem;color:#56685d}
 .pass-route{display:flex;align-items:center;justify-content:space-between;padding:0 22px 16px;gap:10px;direction:ltr}
 html[dir="rtl"] .pass-route{direction:rtl}
 .code{font-family:var(--display);font-weight:800;font-size:2.5rem;letter-spacing:-.02em;line-height:1}
-.city{font-size:.82rem;color:#6b6650}
-.plane{flex:1;display:flex;align-items:center;gap:6px;color:#f2a900;min-width:0}
-.plane::before,.plane::after{content:"";flex:1;border-top:2px dashed #ece6cc}
+.city{font-size:.82rem;color:#56685d}
+.plane{flex:1;display:flex;align-items:center;gap:6px;color:#0a8a47;min-width:0}
+.plane::before,.plane::after{content:"";flex:1;border-top:2px dashed #dce8e0}
 html[dir="rtl"] .plane svg{transform:scaleX(-1)}
-.tear{position:relative;border-top:2px dashed #ece6cc;margin:0 18px}
+.tear{position:relative;border-top:2px dashed #dce8e0;margin:0 18px}
 .tear::before,.tear::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--sun)}
 .tear::before{inset-inline-start:-31px}.tear::after{inset-inline-end:-31px}
 .pass-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:16px 22px 18px}
-.pass-meta span{display:block;font-size:.7rem;color:#6b6650}
+.pass-meta span{display:block;font-size:.7rem;color:#56685d}
 .pass-meta b{font-family:var(--mono);font-size:.88rem}
-.barcode{height:30px;margin:0 22px 20px;background:repeating-linear-gradient(90deg,#17150d 0 2px,transparent 2px 4px,#17150d 4px 7px,transparent 7px 9px,#17150d 9px 10px,transparent 10px 13px);border-radius:3px;opacity:.85}
-@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-block:36px 28px}.pass{transform:none!important;justify-self:start}}
+.barcode{height:30px;margin:0 22px 20px;background:repeating-linear-gradient(90deg,#0f1d15 0 2px,transparent 2px 4px,#0f1d15 4px 7px,transparent 7px 9px,#0f1d15 9px 10px,transparent 10px 13px);border-radius:3px;opacity:.85}
+@media (max-width:1180px){.hero .wrap{grid-template-columns:1fr;padding-block:36px 28px}.pass{transform:none!important;justify-self:start}}
+@media (max-width:600px){.hero{margin:12px;border-radius:20px}}
 @media (max-width:420px){.code{font-size:2rem}.pass-meta{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.facts{grid-template-columns:repeat(2,1fr)}}
+
 
 /* Topic index */
 .index{padding-block:56px 24px}
@@ -146,7 +163,9 @@ html[dir="rtl"] .plane svg{transform:scaleX(-1)}
 .ic svg{width:17px;height:17px}
 
 /* Guide layout */
-.guide{padding-block:24px 80px}
+.guide{padding-block:28px 80px}
+.index{padding-block:24px 40px}
+.sec{border-top:0!important;padding-top:8px!important}
 
 /* Sections */
 .sec{padding-block:40px;border-top:1px solid var(--line)}
@@ -289,19 +308,17 @@ footer{background:var(--deep);color:#fff}
 footer .wrap{padding-block:40px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
 footer p{max-width:60ch;opacity:.75;font-size:.92rem}
 footer .logo{color:#fff}
-footer a.top-link{color:#fff;font-weight:600}
+footer .top-link{all:unset;cursor:pointer;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:500;z-index:40}
 </style>
-</head>
-<body>
 
 <header class="top">
   <div class="wrap nav">
-    <a class="logo" href="#top">
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Sections" aria-expanded="false" aria-controls="side"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="logo" href="#home">
       <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="15" cy="15" rx="6" ry="13" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 15h26" stroke="currentColor" stroke-width="2"/></svg>
       <span>Destination<small id="brand-tag"></small></span>
     </a>
-    <nav class="grp" id="group-nav" aria-label="Main"></nav>
     <button type="button" class="theme-btn" id="theme-btn" aria-label="Dark mode" aria-pressed="false">
       <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       <svg class="sunic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>
@@ -311,16 +328,18 @@ footer a.top-link{color:#fff;font-weight:600}
       <button type="button" id="lang-ar" data-lang="ar" aria-pressed="false">عربي</button>
     </div>
   </div>
-  <nav class="strip" aria-label="Sections">
-    <div class="wrap">
-      <button type="button" class="strip-btn" id="strip-prev" aria-label="Previous"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 6-6 6 6 6"/></svg></button>
-      <div class="strip-scroll" id="strip"></div>
-      <button type="button" class="strip-btn" id="strip-next" aria-label="Next"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></button>
-    </div>
-  </nav>
 </header>
 
+<div class="shell">
+<aside class="side" id="side" aria-label="Sections">
+  <div class="search"><label for="q" id="q-label" class="eyebrow"></label><input id="q" type="search" autocomplete="off"></div>
+  <a href="#home" class="home-link" data-id="home"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg></span><span id="home-label"></span></a>
+  <nav id="side-nav"></nav>
+  <p class="index-empty" id="side-empty" hidden></p>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
 <main id="top">
+ <div id="view-home">
   <section class="hero">
     <div class="orbit" aria-hidden="true"></div>
     <div class="wrap">
@@ -350,18 +369,15 @@ footer a.top-link{color:#fff;font-weight:600}
 
   <section class="index wrap" id="contents">
     <span class="eyebrow" id="contents-label"></span>
-    <div class="search">
-      <label for="q" id="q-label"></label>
-      <input id="q" type="search" autocomplete="off">
-    </div>
     <div class="index-grid" id="index-grid"></div>
-    <p class="index-empty" id="toc-empty" hidden></p>
   </section>
+ </div>
 
   <div class="wrap guide">
     <div id="sections"></div>
   </div>
 </main>
+</div>
 
 <footer>
   <div class="wrap">
@@ -369,7 +385,7 @@ footer a.top-link{color:#fff;font-weight:600}
       <span class="logo">Destination</span>
       <p id="foot-text"></p>
     </div>
-    <a class="top-link" href="#top" id="back-top"></a>
+    <button type="button" class="top-link" id="back-top"></button>
   </div>
 </footer>
 <div class="toast" id="toast" hidden role="status"></div>
@@ -390,6 +406,7 @@ ui: {
   search: "Search the guide",
   searchPh: "Try: Iqama, rent, 997…",
   noResults: "No section matches that word.",
+  home: "Home", prev: "Previous", next: "Next",
   source: "Source",
   sources: "Sources",
   copy: "Copy",
@@ -985,6 +1002,7 @@ ui: {
   search: "ابحث في الدليل",
   searchPh: "مثلاً: إقامة، إيجار، 997…",
   noResults: "لا يوجد قسم يطابق هذه الكلمة.",
+  home: "الرئيسية", prev: "السابق", next: "التالي",
   source: "المصدر",
   sources: "المصادر",
   copy: "نسخ",
@@ -1667,20 +1685,19 @@ function render(){
   $("pass-from").textContent=U.passFrom; $("pass-from-city").textContent=U.passFromCity;
   $("pass-to").textContent=U.passTo; $("pass-to-city").textContent=U.passToCity;
   $("pass-meta").innerHTML=U.passRows.map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
+  $("home-label").textContent=U.home;
   $("facts").innerHTML=U.facts.map(([n,l])=>`<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("");
   $("contents-label").textContent=U.contents;
   $("q-label").textContent=U.search; $("q").placeholder=U.searchPh;
   $("foot-text").textContent=U.foot; $("back-top").textContent=U.backTop+" ↑";
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
 
-  const first={}; ordered().forEach(s=>{ if(!first[s.group]) first[s.group]=s.id; });
-  $("group-nav").innerHTML=C.groups.map(([g,n])=>`<a href="#${first[g]}">${esc(n)}</a>`).join("");
   $("index-grid").innerHTML=C.groups.map(([g,n])=>`<div class="igroup"><h3>${esc(n)}</h3>${C.sections.filter(s=>s.group===g).map(s=>`<a href="#${s.id}" data-id="${s.id}"><span class="ic">${icon(s.icon)}</span><span>${esc(s.title)}</span></a>`).join("")}</div>`).join("");
-  $("strip").innerHTML=C.groups.map(([g,n])=>`<span class="g">${esc(n)}</span>${C.sections.filter(s=>s.group===g).map(s=>`<a href="#${s.id}" data-sid="${s.id}">${esc(s.title)}</a>`).join("")}`).join("");
-  $("toc-empty").textContent=U.noResults;
+  $("side-nav").innerHTML=C.groups.map(([g,n])=>`<div class="side-group"><h4>${esc(n)}</h4>${C.sections.filter(s=>s.group===g).map(s=>`<a href="#${s.id}" data-id="${s.id}"><span class="si">${icon(s.icon)}</span><span>${esc(s.title)}</span></a>`).join("")}</div>`).join("");
+  $("side-empty").textContent=U.noResults;
   const gname=Object.fromEntries(C.groups);
-  $("sections").innerHTML=ordered().map(s=>`<section class="sec" id="${s.id}"><div class="sec-head"><span class="ic">${icon(s.icon)}</span><div><span class="eyebrow">${esc(gname[s.group])}</span><h2>${esc(s.title)}</h2></div></div><p class="sec-intro">${md(s.intro)}</p>${s.blocks.map(b=>`<div class="blk">${block(b,s)}</div>`).join("")}</section>`).join("");
-  initChecklists(); doSearch(); observe(); calc();
+  $("sections").innerHTML=ordered().map(s=>`<section class="sec" id="${s.id}"><div class="sec-head"><span class="ic">${icon(s.icon)}</span><div><span class="eyebrow">${esc(gname[s.group])}</span><h2>${esc(s.title)}</h2></div></div><p class="sec-intro">${md(s.intro)}</p>${s.blocks.map(b=>`<div class="blk">${block(b,s)}</div>`).join("")}${pager(s.id)}</section>`).join("");
+  initChecklists(); doSearch(); calc(); route(true);
 }
 
 function initChecklists(){
@@ -1697,31 +1714,40 @@ function initChecklists(){
 
 function doSearch(){
   const q=$("q").value.trim().toLowerCase(); let any=false;
-  document.querySelectorAll("#index-grid a").forEach(a=>{
+  document.querySelectorAll("#side-nav a").forEach(a=>{
     const sec=$(a.dataset.id); const hit=!q||sec.textContent.toLowerCase().includes(q);
     a.hidden=!hit; if(hit) any=true;
   });
-  document.querySelectorAll("#index-grid .igroup").forEach(g=>{g.hidden=![...g.querySelectorAll("a")].some(a=>!a.hidden);});
-  $("toc-empty").hidden=any;
+  document.querySelectorAll("#side-nav .side-group").forEach(g=>{g.hidden=![...g.querySelectorAll("a")].some(a=>!a.hidden);});
+  $("side-empty").hidden=any;
 }
 
-let io;
-function observe(){
-  if(io) io.disconnect();
-  if(!("IntersectionObserver" in window)) return;
-  io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting) setActive(e.target.id);});},{rootMargin:"-25% 0px -65% 0px"});
-  document.querySelectorAll(".sec").forEach(s=>io.observe(s));
+function pager(id){
+  const list=ordered(), i=list.findIndex(s=>s.id===id), U=C.ui, prev=list[i-1], next=list[i+1];
+  return `<nav class="pager" aria-label="Pages">${prev?`<a href="#${prev.id}"><span>← ${esc(U.prev)}</span><b>${esc(prev.title)}</b></a>`:""}${next?`<a class="next" href="#${next.id}"><span>${esc(U.next)} →</span><b>${esc(next.title)}</b></a>`:""}</nav>`;
 }
-
-function setActive(id){
-  const strip=$("strip"); let on=null;
-  strip.querySelectorAll("a").forEach(a=>{const m=a.dataset.sid===id;a.classList.toggle("on",m);if(m){on=a;a.setAttribute("aria-current","true");}else a.removeAttribute("aria-current");});
-  if(on){const sr=strip.getBoundingClientRect(),ar=on.getBoundingClientRect();
-    if(ar.left<sr.left+20||ar.right>sr.right-20) strip.scrollBy({left:(ar.left+ar.width/2)-(sr.left+sr.width/2)});}
+function openSide(o){$("side").classList.toggle("open",o);$("scrim").hidden=!o;$("menu-btn").setAttribute("aria-expanded",String(o));}
+$("menu-btn").addEventListener("click",()=>openSide(!$("side").classList.contains("open")));
+$("scrim").addEventListener("click",()=>openSide(false));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")openSide(false);});
+let curView=null;
+function route(keep){
+  const id=decodeURIComponent(location.hash.slice(1));
+  const target=id&&document.getElementById(id);
+  const view=target&&target.classList.contains("sec")?id:"home";
+  $("view-home").hidden=view!=="home";
+  document.querySelectorAll(".sec").forEach(s=>s.hidden=s.id!==view);
+  document.querySelectorAll(".side a").forEach(a=>{const on=a.dataset.id===view;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  {const sd=$("side"),ac=sd.querySelector("a.on");if(ac){const r=ac.getBoundingClientRect(),s=sd.getBoundingClientRect();if(r.top<s.top+60||r.bottom>s.bottom-20)sd.scrollTop+=r.top-s.top-s.height/2+r.height/2;}}
+  openSide(false);
+  const changed=view!==curView; curView=view;
+  if(keep===true&&!changed) return;
+  if(view==="home"&&target&&id!=="home"&&id!=="top") target.scrollIntoView();
+  else if(changed||keep!==true) window.scrollTo(0,0);
+  const on=document.querySelector(".side a.on"); if(on&&!$("side").classList.contains("open")) on.scrollIntoView({block:"nearest"});
 }
-document.addEventListener("scroll",()=>{if(scrollY<$("sections").offsetTop-200) setActive(null);},{passive:true});
-$("strip-prev").addEventListener("click",()=>$("strip").scrollBy({left:(document.documentElement.dir==="rtl"?1:-1)*300}));
-$("strip-next").addEventListener("click",()=>$("strip").scrollBy({left:(document.documentElement.dir==="rtl"?-1:1)*300}));
+window.addEventListener("hashchange",()=>route(false));
+$("back-top").addEventListener("click",()=>window.scrollTo(0,0));
 let CALC={city:0,home:0,adults:1,children:0,eat:1,tr:0,km:1500,sal:"",levy:true};
 const CITY_AVG=5440;
 function calc(){
@@ -1775,7 +1801,8 @@ function setLang(l){lang=l;C=window.CONTENT[l];store("dest-lang",l);render();syn
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{const y=scrollY;setLang(b.dataset.lang);scrollTo(0,y);}));
 const saved=store("dest-lang");
 setLang(saved==="ar"||saved==="en"?saved:((navigator.language||"").startsWith("ar")?"ar":"en"));
-if(location.hash){const t=document.getElementById(location.hash.slice(1)); if(t) t.scrollIntoView();}
+
 </script>
+
 </body>
 </html>
