@@ -231,7 +231,8 @@ html[lang="ar"] .sec-head h2{letter-spacing:0;line-height:1.35}
 .check-col input:checked+span{color:var(--muted);text-decoration:line-through}
 
 .phones{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.phone{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;background:var(--card)}
+.phone{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;background:var(--card)}
+.phone b.long{font-size:1.45rem;overflow-wrap:anywhere}
 .phone.big{background:var(--sun);border-color:var(--sun);color:var(--on-sun)}
 .phone b{font-family:var(--display);font-size:1.9rem;font-weight:800;line-height:1.1;direction:ltr;unicode-bidi:isolate;grid-column:1}
 .phone .nm{font-weight:600;font-size:.95rem;grid-column:1}
@@ -815,7 +816,7 @@ sections: [
     ["Commercial violations","1900","Consumer fraud and complaints"],
     ["Anti-corruption (Nazaha)","19991","Report corruption"]
   ]],
-  ["src",[["Saudi National Portal (GOV.SA)","https://www.my.gov.sa"]]]
+  ["src",[["Saudi National Portal (GOV.SA)","https://my.gov.sa/en"]]]
 ]},
 
 { id:"apps", group:"settle", title:"Essential apps", icon:"apps",
@@ -1410,7 +1411,7 @@ sections: [
     ["البلاغات التجارية","1900","الغش التجاري وشكاوى المستهلك"],
     ["نزاهة","19991","الإبلاغ عن الفساد"]
   ]],
-  ["src",[["المنصة الوطنية (GOV.SA)","https://www.my.gov.sa"]]]
+  ["src",[["المنصة الوطنية (GOV.SA)","https://my.gov.sa/en"]]]
 ]},
 
 { id:"apps", group:"settle", title:"تطبيقات أساسية", icon:"apps",
@@ -1625,7 +1626,7 @@ function block(b,sec){
       const total=c.reduce((n,g)=>n+g[1].length,0);
       return `<div class="check" data-check="${a}" data-total="${total}"><div class="check-head"><b><span class="cnt">0</span> / ${total}</b><span>${esc(U.done)}</span><div class="meter"><div style="width:0"></div></div><button type="button" class="reset">${esc(U.reset)}</button></div><div class="check-cols">${c.map(([h,items],gi)=>`<div class="check-col"><h4>${esc(h)}</h4>${items.map((x,ii)=>`<label><input type="checkbox" id="ck-${a}-${gi}-${ii}" data-key="${gi}-${ii}"><span>${esc(x)}</span></label>`).join("")}</div>`).join("")}</div></div>`;
     }
-    case "phones": return `<div class="phones">${a.map(([n,num,w])=>`<div class="phone${["911","112","997"].includes(num)?" big":""}"><span class="nm">${esc(n)}</span><b>${esc(num)}</b><button type="button" data-copy="${esc(num)}">${esc(U.copy)}</button><span class="wh">${esc(w)}</span></div>`).join("")}</div>`;
+    case "phones": return `<div class="phones">${a.map(([n,num,w])=>`<div class="phone${["911","112","997"].includes(num)?" big":""}"><span class="nm">${esc(n)}</span><b${num.length>5?' class="long"':""}>${esc(num)}</b><button type="button" data-copy="${esc(num)}">${esc(U.copy)}</button><span class="wh">${esc(w)}</span></div>`).join("")}</div>`;
     case "weather": {
       const cls=h=>h>=40?"h3":h>=33?"h2":"h1";
       return `<div class="tbl wx"><table><thead><tr>${a.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${c.map(([city,...s])=>`<tr><td><strong>${esc(city)}</strong></td>${s.map(([hi,lo])=>`<td><span class="t"><span class="hi ${cls(hi)}">${hi}°</span><span class="lo">${lo}°</span></span></td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
