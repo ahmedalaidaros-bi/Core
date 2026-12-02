@@ -83,6 +83,15 @@ html[lang="ar"] .side-group h4{text-transform:none;letter-spacing:0;font-size:.8
 .side a[hidden],.side-group[hidden]{display:none}
 .side .home-link{font-weight:600}
 .menu-btn{all:unset;cursor:pointer;display:none;flex:none;width:38px;height:38px;border-radius:10px;place-items:center;color:var(--on-sun);box-shadow:inset 0 0 0 1.5px var(--on-sun)}
+.menu-btn{display:grid}
+@media (min-width:1001px){
+  html.side-mini .shell{grid-template-columns:76px minmax(0,1fr)}
+  html.side-mini .side{padding:18px 10px 28px;scrollbar-width:none}
+  html.side-mini .side .search,html.side-mini .side-group h4,html.side-mini .side a>:not(.si),html.side-mini #side-empty{display:none}
+  html.side-mini .side a{justify-content:center;padding:7px}
+  html.side-mini .side a .si{width:34px;height:34px;border-radius:10px}
+  html.side-mini .side-group+.side-group{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+}
 .menu-btn:focus-visible{outline:3px solid var(--on-sun);outline-offset:2px}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:24}
 @media (max-width:1000px){
@@ -406,7 +415,7 @@ ui: {
   search: "Search the guide",
   searchPh: "Try: Iqama, rent, 997…",
   noResults: "No section matches that word.",
-  home: "Home", prev: "Previous", next: "Next",
+  home: "Home", prev: "Previous", next: "Next", menu: "Show or hide the menu",
   source: "Source",
   sources: "Sources",
   copy: "Copy",
@@ -1002,7 +1011,7 @@ ui: {
   search: "ابحث في الدليل",
   searchPh: "مثلاً: إقامة، إيجار، 997…",
   noResults: "لا يوجد قسم يطابق هذه الكلمة.",
-  home: "الرئيسية", prev: "السابق", next: "التالي",
+  home: "الرئيسية", prev: "السابق", next: "التالي", menu: "إظهار أو إخفاء القائمة",
   source: "المصدر",
   sources: "المصادر",
   copy: "نسخ",
@@ -1686,14 +1695,15 @@ function render(){
   $("pass-to").textContent=U.passTo; $("pass-to-city").textContent=U.passToCity;
   $("pass-meta").innerHTML=U.passRows.map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
   $("home-label").textContent=U.home;
+  {const mb=$("menu-btn");mb.title=U.menu;mb.setAttribute("aria-label",U.menu);document.querySelector(".side .home-link").title=U.home;}
   $("facts").innerHTML=U.facts.map(([n,l])=>`<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("");
   $("contents-label").textContent=U.contents;
   $("q-label").textContent=U.search; $("q").placeholder=U.searchPh;
   $("foot-text").textContent=U.foot; $("back-top").textContent=U.backTop+" ↑";
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
 
-  $("index-grid").innerHTML=C.groups.map(([g,n])=>`<div class="igroup"><h3>${esc(n)}</h3>${C.sections.filter(s=>s.group===g).map(s=>`<a href="#${s.id}" data-id="${s.id}"><span class="ic">${icon(s.icon)}</span><span>${esc(s.title)}</span></a>`).join("")}</div>`).join("");
-  $("side-nav").innerHTML=C.groups.map(([g,n])=>`<div class="side-group"><h4>${esc(n)}</h4>${C.sections.filter(s=>s.group===g).map(s=>`<a href="#${s.id}" data-id="${s.id}"><span class="si">${icon(s.icon)}</span><span>${esc(s.title)}</span></a>`).join("")}</div>`).join("");
+  $("index-grid").innerHTML=C.groups.map(([g,n])=>`<div class="igroup"><h3>${esc(n)}</h3>${C.sections.filter(s=>s.group===g).map(s=>`<a href="#${s.id}" data-id="${s.id}" title="${esc(s.title)}"><span class="ic">${icon(s.icon)}</span><span>${esc(s.title)}</span></a>`).join("")}</div>`).join("");
+  $("side-nav").innerHTML=C.groups.map(([g,n])=>`<div class="side-group"><h4>${esc(n)}</h4>${C.sections.filter(s=>s.group===g).map(s=>`<a href="#${s.id}" data-id="${s.id}" title="${esc(s.title)}"><span class="si">${icon(s.icon)}</span><span>${esc(s.title)}</span></a>`).join("")}</div>`).join("");
   $("side-empty").textContent=U.noResults;
   const gname=Object.fromEntries(C.groups);
   $("sections").innerHTML=ordered().map(s=>`<section class="sec" id="${s.id}"><div class="sec-head"><span class="ic">${icon(s.icon)}</span><div><span class="eyebrow">${esc(gname[s.group])}</span><h2>${esc(s.title)}</h2></div></div><p class="sec-intro">${md(s.intro)}</p>${s.blocks.map(b=>`<div class="blk">${block(b,s)}</div>`).join("")}${pager(s.id)}</section>`).join("");
@@ -1727,7 +1737,10 @@ function pager(id){
   return `<nav class="pager" aria-label="Pages">${prev?`<a href="#${prev.id}"><span>← ${esc(U.prev)}</span><b>${esc(prev.title)}</b></a>`:""}${next?`<a class="next" href="#${next.id}"><span>${esc(U.next)} →</span><b>${esc(next.title)}</b></a>`:""}</nav>`;
 }
 function openSide(o){$("side").classList.toggle("open",o);$("scrim").hidden=!o;$("menu-btn").setAttribute("aria-expanded",String(o));}
-$("menu-btn").addEventListener("click",()=>openSide(!$("side").classList.contains("open")));
+const NARROW=matchMedia("(max-width:1000px)");
+function setMini(m){document.documentElement.classList.toggle("side-mini",m);try{localStorage.setItem("dest-side",m?"mini":"full")}catch(e){} if(!NARROW.matches)$("menu-btn").setAttribute("aria-expanded",String(!m));}
+try{if(localStorage.getItem("dest-side")==="mini")document.documentElement.classList.add("side-mini")}catch(e){}
+$("menu-btn").addEventListener("click",()=>{if(NARROW.matches)openSide(!$("side").classList.contains("open"));else setMini(!document.documentElement.classList.contains("side-mini"));});
 $("scrim").addEventListener("click",()=>openSide(false));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")openSide(false);});
 let curView=null;
